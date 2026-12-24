@@ -6,6 +6,12 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="color-scheme" content="light">
 <title>Tomidou</title>
+<meta name="description" content="Tomidou : jeux éducatifs, logique et découverte pour les enfants.">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Tomidou">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icone-180.png">
+<link rel="icon" href="icone-192.png">
 <style>
   * { box-sizing: border-box; user-select: none; -webkit-user-select: none; }
   html, body { margin: 0; height: 100%; overflow: hidden; }
@@ -185,6 +191,7 @@
   .stu-sl { display: flex; flex-direction: column; gap: 4px; font-size: 14px; } .stu-sl input { width: 100%; }
   .vopt[disabled] { opacity: .4; }
   .voice-box { max-height: 92vh; overflow-y: auto; gap: 12px; width: min(560px, 94vw); }
+  .vsec[hidden] { display: none !important; }
   .vsec { display: flex; flex-direction: column; gap: 6px; width: 100%; }
   .vlabel { font-weight: bold; color: #37474f; font-size: clamp(16px, 2.4vw, 22px); }
   .vrow { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
@@ -380,6 +387,13 @@
   .logo { width: min(340px, 72vw); max-height: 30vh; width: auto; max-width: min(340px, 80vw); height: auto; object-fit: contain;
     filter: drop-shadow(0 3px 0 rgba(255,255,255,.85)) drop-shadow(0 6px 8px rgba(0,0,0,.15)); -webkit-user-drag: none; }
   @media (max-height: 520px) { .logo { max-height: 34vh; } }
+  /* ---------- Petits téléphones ---------- */
+  .palette { width: max-content; max-width: 96%; }
+  @media (max-width: 520px) {
+    .palette { gap: 8px; padding: 8px 10px; border-radius: 28px; }
+    .palette .swatch { width: 42px; height: 42px; border-width: 4px; font-size: 22px; }
+  }
+  @media (max-width: 420px) and (max-height: 700px) { #choices .card { width: 134px; height: 134px; font-size: 72px; } }
 </style>
 </head>
 <body>
@@ -430,7 +444,7 @@
       <button class="menu-btn" style="background:#43a047" data-mode="nbsuite"><span class="ico">➡️</span>Et après ?</button>
       <button class="menu-btn" style="background:#8e24aa" data-mode="decomp"><span class="ico">✂️</span>Il manque</button>
       <button class="menu-btn" style="background:#f4511e" data-mode="probleme"><span class="ico">💭</span>Problèmes</button>
-      <button class="menu-btn" style="background:#00acc1" data-mode="longueur"><span class="ico">📏</span>Long / court</button>
+      <button class="menu-btn" style="background:#00788a" data-mode="longueur"><span class="ico">📏</span>Long / court</button>
       <button class="menu-btn" style="background:#6d4c41" data-mode="grille"><span class="ico">🗺️</span>Quadrillage</button>
       <button class="menu-btn" style="background:#1565c0" data-mode="dizaines"><span class="ico">🟦</span>Dizaines</button>
       <button class="menu-btn" style="background:#00897b" data-mode="memonb"><span class="ico">🎴</span>Mémo nombres</button>
@@ -444,7 +458,7 @@
     <h2 class="menu-sub">🌍 Je découvre le monde</h2>
     <div class="menu-grid">
       <button class="menu-btn" style="background:#3949ab" data-mode="temps"><span class="ico">📅</span>Les jours</button>
-      <button class="menu-btn" style="background:#f9a825" data-mode="journee"><span class="ico">🌅</span>Ma journée</button>
+      <button class="menu-btn" style="background:#a65f00" data-mode="journee"><span class="ico">🌅</span>Ma journée</button>
       <button class="menu-btn" style="background:#2e7d32" data-mode="grandit"><span class="ico">🌱</span>Ça grandit</button>
       <button class="menu-btn" style="background:#d81b60" data-mode="sens"><span class="ico">🧍</span>Mon corps</button>
       <button class="menu-btn" style="background:#0288d1" data-mode="sante"><span class="ico">🧼</span>Santé</button>
@@ -457,29 +471,29 @@
       <button class="menu-btn" style="background:#8d6e63" data-mode="draw"><span class="ico">🖍️</span>Dessin</button>
       <button class="menu-btn" style="background:#5c6bc0" data-mode="memory"><span class="ico">🃏</span>Mémoire</button>
       <button class="menu-btn" style="background:#ec407a" data-mode="clicks"><span class="ico">👆</span>Compte-touches</button>
-      <button class="menu-btn" style="background:#fb8c00" data-mode="path"><span class="ico">🥕</span>Chemin</button>
+      <button class="menu-btn" style="background:#b45309" data-mode="path"><span class="ico">🥕</span>Chemin</button>
       <button class="menu-btn" style="background:#3f51b5" data-mode="puzzle"><span class="ico">🧩</span>Puzzle</button>
       <button class="menu-btn" style="background:#00897b" data-mode="sort"><span class="ico">🗂️</span>Tri</button>
       <button class="menu-btn" style="background:#d81b60" data-mode="basket"><span class="ico">🛒</span>Panier</button>
       <button class="menu-btn" style="background:#6d4c41" data-mode="piano"><span class="ico">🎹</span>Piano</button>
       <button class="menu-btn" style="background:#8e24aa" data-mode="melody"><span class="ico">🎼</span>Mélodie</button>
       <button class="menu-btn" style="background:#00838f" data-mode="maze"><span class="ico">🐭</span>Labyrinthe</button>
-      <button class="menu-btn" style="background:#c0ca33" data-mode="word"><span class="ico">✏️</span>J'écris</button>
+      <button class="menu-btn" style="background:#6f7700" data-mode="word"><span class="ico">✏️</span>J'écris</button>
     </div>
   </div>
   <div class="menu-section">
     <h2 class="menu-sub">🧠 J'apprends</h2>
     <div class="menu-grid">
       <button class="menu-btn" style="background:#ab47bc" data-mode="shapes"><span class="ico">⭐</span>Formes</button>
-      <button class="menu-btn" style="background:#66bb6a" data-mode="numbers"><span class="ico">🔢</span>Chiffres</button>
-      <button class="menu-btn" style="background:#42a5f5" data-mode="letters"><span class="ico">🔤</span>Lettres</button>
+      <button class="menu-btn" style="background:#2f7d34" data-mode="numbers"><span class="ico">🔢</span>Chiffres</button>
+      <button class="menu-btn" style="background:#1670b8" data-mode="letters"><span class="ico">🔤</span>Lettres</button>
       <button class="menu-btn" style="background:#7e57c2" data-mode="odd"><span class="ico">🔍</span>L'intrus</button>
       <button class="menu-btn" style="background:#5e35b1" data-mode="pattern"><span class="ico">🔁</span>Suite</button>
       <button class="menu-btn" style="background:#039be5" data-mode="compare"><span class="ico">⚖️</span>Plus / moins</button>
       <button class="menu-btn" style="background:#455a64" data-mode="shadow"><span class="ico">🌑</span>Ombres</button>
       <button class="menu-btn" style="background:#f4511e" data-mode="mix"><span class="ico">🖌️</span>Mélanges</button>
-      <button class="menu-btn" style="background:#7cb342" data-mode="initial"><span class="ico">🔠</span>1ère lettre</button>
-      <button class="menu-btn" style="background:#f9a825" data-mode="add"><span class="ico">➕</span>Additions</button>
+      <button class="menu-btn" style="background:#4d7a21" data-mode="initial"><span class="ico">🔠</span>1ère lettre</button>
+      <button class="menu-btn" style="background:#a65f00" data-mode="add"><span class="ico">➕</span>Additions</button>
       <button class="menu-btn" style="background:#6d4c41" data-mode="where"><span class="ico">📦</span>Où est-il ?</button>
     </div>
   </div>
@@ -494,7 +508,7 @@
       <button class="menu-btn" style="background:#8e24aa" data-mode="mirror"><span class="ico">🪞</span>Miroir</button>
       <button class="menu-btn" style="background:#0288d1" data-mode="shapes3d"><span class="ico">🧊</span>Formes 3D</button>
       <button class="menu-btn" style="background:#43a047" data-mode="habitat"><span class="ico">🏝️</span>Habitats</button>
-      <button class="menu-btn" style="background:#f9a825" data-mode="emotion"><span class="ico">😊</span>Émotions</button>
+      <button class="menu-btn" style="background:#a65f00" data-mode="emotion"><span class="ico">😊</span>Émotions</button>
       <button class="menu-btn" style="background:#e64a19" data-mode="season"><span class="ico">🍂</span>Saisons</button>
       <button class="menu-btn" style="background:#6d4c41" data-mode="story"><span class="ico">📖</span>Histoires</button>
       <button class="menu-btn" style="background:#546e7a" data-mode="robot"><span class="ico">🤖</span>Robot</button>
@@ -576,7 +590,7 @@
       <div class="vrow" id="voiceList"></div>
       <div class="vhint" id="voiceHint"></div>
     </div>
-    <div class="vsec">
+    <div class="vsec" id="pitchSec">
       <div class="vlabel">Hauteur</div>
       <div class="vrow">
         <button class="vopt" data-pitch="grave">🐻 Grave</button>
@@ -692,11 +706,19 @@ function loadVoice() {
 if ("speechSynthesis" in window) { loadVoice(); speechSynthesis.onvoiceschanged = loadVoice; }
 function say(text) {
   if (!VOICE.on) return;
+  voxStop();
   try {
     const mk = myClipFor(text);
     if (mk) { try { speechSynthesis.cancel(); } catch (e) {} if (playClip(mk)) return; }
     stopClip();
   } catch (e) {}
+  if ("speechSynthesis" in window) speechSynthesis.cancel();
+  const turn = ++VOX.turn, parts = VOICE.vox === false ? null : voxFind(text);
+  if (parts) voxPlay(parts, turn).then(ok => { if (!ok && turn === VOX.turn) deviceSay(text); });
+  else deviceSay(text);
+}
+/* La voix de l'appareil : en secours, ou si le parent la choisit */
+function deviceSay(text) {
   if (!("speechSynthesis" in window)) return;
   speechSynthesis.cancel();
   const u = new SpeechSynthesisUtterance(text);
@@ -705,6 +727,2069 @@ function say(text) {
   if (frVoice) u.voice = frVoice;
   speechSynthesis.speak(u);
 }
+
+/* ================== Voix de Tomidou : phrases fabriquées à l'avance ==================
+   Toutes dans voix.mp3 ; VOX.index.s donne le début et la longueur de chacune. */
+const VOX = { index: null, turn: 0, src: null };
+const VOX_SPEED = { lente: 0.9, normale: 1, rapide: 1.1 };
+const voxParts = t => String(t).replace(/\s+/g, " ").split(/(?<=[.!?…:])\s+/)
+  .map(x => x.toLowerCase().replace(/^[\s,.!?…:]+|[\s,.!?…:]+$/g, "").replace(/\s+([,.])/g, "$1")).filter(Boolean);
+VOX.index = { s: {"appuie sur les cartes":[0,8228],
+"appuie sur les jouets, du plus grand au plus petit":[8228,14890],
+"appuie sur les jouets, du plus petit au plus grand":[23118,15282],
+"avec quoi j'écoute la musique":[38400,9926],
+"avec quoi je croque une pomme":[48326,9535],
+"avec quoi je goûte un bonbon":[57861,9012],
+"avec quoi je marche et je cours":[66873,10971],
+"avec quoi je regarde":[77844,7967],
+"avec quoi je réfléchis":[85811,7575],
+"avec quoi je sens une fleur":[93386,8882],
+"avec quoi je touche et je prends":[102268,10057],
+"aïe, un mur":[112325,8359],
+"b":[120684,3657],
+"bien joué":[124341,5355],
+"bonjour":[129696,5355],
+"bravo":[135051,4702],
+"c'est enregistré":[139753,6269],
+"c'est fini pour aujourd'hui":[146022,7706],
+"c'est moi, tomidou":[153728,9012],
+"c'est un cœur":[162740,6400],
+"c'est un sapin":[169140,5747],
+"c'est un œuf":[174887,4833],
+"c'est une maison":[179720,5224],
+"c'est une étoile":[184944,6008],
+"cherche la lettre en haut et le chiffre sur le côté":[190952,16326],
+"cherche le bon jouet":[207278,6530],
+"choisis d'abord des flèches":[213808,9012],
+"choisis des flèches dans l'ordre, puis lance le programme":[222820,18808],
+"cinq":[241628,3788],
+"colorie les cases de droite, comme celles de gauche":[245416,14759],
+"combien y a-t-il de carrés en tout":[260175,9012],
+"combien y en a-t-il":[269187,7053],
+"compte les araignées":[276240,6400],
+"compte les ballons":[282640,5486],
+"compte les bonbons":[288126,6139],
+"compte les bonshommes de neige":[294265,9143],
+"compte les cadeaux":[303408,5616],
+"compte les citrouilles":[309024,6922],
+"compte les cloches":[315946,6530],
+"compte les fantômes":[322476,7053],
+"compte les fraises":[329529,6661],
+"compte les hiboux":[336190,5224],
+"compte les poissons":[341414,6008],
+"compte les pommes":[347422,5616],
+"compte les pères noël":[353038,7314],
+"compte les rennes":[360352,6008],
+"compte les sapins":[366360,6139],
+"compte les sorcières":[372499,7053],
+"compte les étoiles":[379552,7053],
+"d":[386605,3526],
+"dans chaque colonne, c'est la même couleur":[390131,13584],
+"dans quelle case est l'étoile":[403715,9012],
+"dans quelle case est la grenouille":[412727,8359],
+"dans quelle case est la pomme":[421086,8882],
+"dans quelle case est la voiture":[429968,9143],
+"dans quelle case est le ballon":[439111,8490],
+"dans quelle case est le chat":[447601,8098],
+"dans quelle case est le chien":[455699,7837],
+"dans quelle case est le poisson":[463536,8228],
+"dessine avec ton doigt":[471764,7837],
+"deux":[479601,3788],
+"dix":[483389,4571],
+"emmène la petite souris jusqu'au fromage":[487960,17371],
+"encore une minute":[505331,6922],
+"enlèves-en":[512253,5094],
+"essaie de rester sur la ligne":[517347,10188],
+"essaie encore":[527535,6661],
+"et tu passes au niveau 2":[534196,7837],
+"et tu passes au niveau 3":[542033,7967],
+"f":[550000,3396],
+"fais pareil de l'autre côté du miroir":[553396,12147],
+"g":[565543,4179],
+"gagne des parties pour avoir des autocollants":[569722,12539],
+"glisse chaque morceau à sa place":[582261,11233],
+"glisse ton doigt dans les couloirs, sans traverser les murs":[593494,20767],
+"glisse ton doigt dessus":[614261,7575],
+"glisse ton doigt sur les étoiles dans l'ordre":[621836,11755],
+"il en faut 10":[633591,6269],
+"il en faut 11":[639860,6922],
+"il en faut 12":[646782,6139],
+"il en faut 13":[652921,6792],
+"il en faut 14":[659713,7837],
+"il en faut 16":[667550,6922],
+"il en faut 17":[674472,6400],
+"il en faut 18":[680872,7184],
+"il en faut 19":[688056,6400],
+"il en faut 2":[694456,5616],
+"il en faut 20":[700072,5355],
+"il en faut 3":[705427,6269],
+"il en faut 5":[711696,5747],
+"il en faut 6":[717443,6400],
+"il en faut 8":[723843,5224],
+"il en faut 9":[729067,5355],
+"il fait très froid dehors, je mets mon":[734422,12277],
+"j":[746699,3788],
+"j'ai soif, je bois de l'":[750487,11755],
+"je me suis fait mal au genou, il me faut un":[762242,13714],
+"je suis très fatigué, j'ai besoin de":[775956,14628],
+"joue de la musique":[790584,6922],
+"k":[797506,3004],
+"le robot a sa pile":[800510,7967],
+"le soleil brille fort, je mets ma":[808477,11363],
+"lequel a la forme d'un cube":[819840,9404],
+"lequel a la forme d'un cylindre":[829244,10579],
+"lequel a la forme d'un cône":[839823,9535],
+"lequel a la forme d'une sphère":[849358,9665],
+"lequel est le plus court":[859023,7053],
+"lequel est le plus long":[866076,6400],
+"les animaux, les fruits ou les véhicules":[872476,14890],
+"les animaux, les véhicules ou les fruits":[887366,12408],
+"les fruits, les animaux ou les véhicules":[899774,14237],
+"les fruits, les véhicules ou les animaux":[914011,12147],
+"les véhicules, les animaux ou les fruits":[926158,13453],
+"les véhicules, les fruits ou les animaux":[939611,15543],
+"m":[955154,4179],
+"miam":[959333,4833],
+"moi, c'est tomidou":[964166,8098],
+"neuf":[972264,4179],
+"oups":[976443,3265],
+"où est l'araignée":[979708,5355],
+"où est l'ombre de cette image":[985063,9273],
+"où est l'étoile":[994336,5747],
+"où est la citrouille":[1000083,6530],
+"où est la cloche":[1006613,5877],
+"où est la sorcière":[1012490,6792],
+"où est le bonbon":[1019282,5747],
+"où est le bonhomme de neige":[1025029,8490],
+"où est le cadeau":[1033519,5877],
+"où est le carré":[1039396,5747],
+"où est le cercle":[1045143,6400],
+"où est le cœur":[1051543,6008],
+"où est le fantôme":[1057551,6139],
+"où est le hibou":[1063690,5224],
+"où est le père noël":[1068914,6661],
+"où est le rectangle":[1075575,6792],
+"où est le renne":[1082367,5747],
+"où est le sapin":[1088114,5877],
+"où est le triangle":[1093991,6661],
+"où y en a-t-il le moins":[1100652,7445],
+"où y en a-t-il le plus":[1108097,8098],
+"p":[1116195,3135],
+"pas encore":[1119330,5747],
+"pose ton doigt et bouge-le":[1125077,8228],
+"pose ton doigt et suis la forme":[1133305,11494],
+"pour avoir les mains propres, j'utilise du":[1144799,12930],
+"pour garder des dents propres, j'utilise une":[1157729,13845],
+"pour être fort et en bonne santé, je mange des":[1171574,17110],
+"programme le robot pour qu'il aille jusqu'à la pile":[1188684,15151],
+"q":[1203835,2873],
+"qu'est-ce qui bat dans ma poitrine":[1206708,8751],
+"qu'est-ce qui vient après":[1215459,6530],
+"qu'est-ce qui vient ensuite":[1221989,7445],
+"quatre":[1229434,4441],
+"que vient ensuite":[1233875,6530],
+"quelle image choisis-tu":[1240405,7053],
+"quelle pièce manque":[1247458,6661],
+"quelle saison est-ce":[1254119,6792],
+"range chaque image dans la bonne boîte":[1260911,10318],
+"reconstruis le puzzle":[1271229,8751],
+"regarde bien ces images":[1279980,10188],
+"regarde bien la suite":[1290168,8490],
+"regarde bien le tableau":[1298658,8751],
+"regarde comment ça grandit":[1307409,11233],
+"relie les points dans l'ordre, en commençant par 1":[1318642,15151],
+"retrouve chaque chiffre avec la bonne quantité d'images":[1333793,15673],
+"retrouve les deux images pareilles":[1349466,12016],
+"s":[1361482,4310],
+"si on mélange le blanc et le rouge, quelle couleur obtient-on":[1365792,18286],
+"si on mélange le bleu et le jaune, quelle couleur obtient-on":[1384078,15935],
+"si on mélange le rouge et le bleu, quelle couleur obtient-on":[1400013,16849],
+"si on mélange le rouge et le jaune, quelle couleur obtient-on":[1416862,19592],
+"suis la ligne droite avec ton doigt":[1436454,12016],
+"suis la ligne penchée avec ton doigt":[1448470,11233],
+"suis le cercle avec ton doigt":[1459703,8359],
+"suis le chemin jusqu'à la carotte":[1468062,9404],
+"suis le zigzag avec ton doigt":[1477466,9535],
+"suis les ponts avec ton doigt":[1487001,7314],
+"suis les vagues avec ton doigt":[1494315,7837],
+"super":[1502152,5094],
+"sur chaque ligne, c'est la même forme":[1507246,14367],
+"tom":[1521613,4571],
+"ton album est vide":[1526184,9012],
+"touche dessus":[1535196,5486],
+"touche le bon chiffre":[1540682,7445],
+"touche les cartes":[1548127,6139],
+"touche les touches de couleur":[1554266,8490],
+"touche sur le bon chiffre":[1562756,7575],
+"touche-les pour entendre leur nom":[1570331,8620],
+"tout est bien rangé":[1578951,7053],
+"trace la lettre b":[1586004,6922],
+"trace la lettre c":[1592926,7184],
+"trace la lettre d":[1600110,6530],
+"trace la lettre e":[1606640,6269],
+"trace la lettre f":[1612909,7053],
+"trace la lettre g":[1619962,7053],
+"trace la lettre h":[1627015,7314],
+"trace la lettre i":[1634329,5747],
+"trace la lettre j":[1640076,6661],
+"trace la lettre l":[1646737,6661],
+"trace la lettre m":[1653398,6661],
+"trace la lettre n":[1660059,6922],
+"trace la lettre o":[1666981,5616],
+"trace la lettre p":[1672597,6792],
+"trace la lettre r":[1679389,6661],
+"trace la lettre s":[1686050,7184],
+"trace la lettre t":[1693234,6922],
+"trace la lettre u":[1700156,5877],
+"trace la lettre v":[1706033,6792],
+"trace la lettre z":[1712825,7837],
+"trois":[1720662,3265],
+"trouve celui qui n'est pas pareil":[1723927,9143],
+"trouve le prénom en lettres attachées":[1733070,9926],
+"trouve le prénom en lettres capitales":[1742996,10710],
+"trouve le prénom tom en lettres attachées":[1753706,12669],
+"trouve le prénom tom en lettres capitales":[1766375,12016],
+"trouve ton prénom en lettres attachées":[1778391,10318],
+"trouve ton prénom en lettres capitales":[1788709,11233],
+"tu as 0 cube":[1799942,6661],
+"tu as 1 cube":[1806603,6139],
+"tu as 10 cubes":[1812742,6139],
+"tu as 11 cubes":[1818881,7184],
+"tu as 12 cubes":[1826065,7706],
+"tu as 13 cubes":[1833771,6530],
+"tu as 15 cubes":[1840301,7445],
+"tu as 16 cubes":[1847746,7053],
+"tu as 17 cubes":[1854799,6530],
+"tu as 18 cubes":[1861329,6400],
+"tu as 19 cubes":[1867729,7967],
+"tu as 2 cubes":[1875696,6792],
+"tu as 20 cubes":[1882488,6792],
+"tu as 4 cubes":[1889280,6792],
+"tu as 5 cubes":[1896072,7575],
+"tu as 7 cubes":[1903647,6269],
+"tu as 8 cubes":[1909916,5877],
+"tu as 9 cubes":[1915793,6922],
+"tu as gagné toutes les étoiles":[1922715,10710],
+"tu as mis 10 cubes":[1933425,6139],
+"tu as mis 11 cubes":[1939564,6530],
+"tu as mis 12 cubes":[1946094,8751],
+"tu as mis 13 cubes":[1954845,7184],
+"tu as mis 14 cubes":[1962029,8490],
+"tu as mis 15 cubes":[1970519,6792],
+"tu as mis 16 cubes":[1977311,7575],
+"tu as mis 17 cubes":[1984886,7314],
+"tu as mis 18 cubes":[1992200,7314],
+"tu as mis 19 cubes":[1999514,7967],
+"tu as mis 2 cubes":[2007481,6530],
+"tu as mis 20 cubes":[2014011,6530],
+"tu as mis 3 cubes":[2020541,7314],
+"tu as mis 4 cubes":[2027855,7445],
+"tu as mis 5 cubes":[2035300,7575],
+"tu as mis 6 cubes":[2042875,6400],
+"tu as mis 7 cubes":[2049275,6530],
+"tu as mis 8 cubes":[2055805,5877],
+"tu as mis 9 cubes":[2061682,7445],
+"tu as suivi la ligne droite":[2069127,7706],
+"tu as suivi la ligne penchée":[2076833,9404],
+"tu as suivi le cercle":[2086237,7967],
+"tu as suivi le zigzag":[2094204,8620],
+"tu as suivi les boucles":[2102824,7314],
+"tu as suivi les créneaux":[2110138,7445],
+"tu as suivi les ponts":[2117583,6139],
+"tu as suivi les vagues":[2123722,7837],
+"tu as écrit avion":[2131559,6922],
+"tu as écrit bateau":[2138481,6530],
+"tu as écrit chat":[2145011,5747],
+"tu as écrit fusee":[2150758,8228],
+"tu as écrit la lettre a":[2158986,7445],
+"tu as écrit la lettre b":[2166431,7837],
+"tu as écrit la lettre c":[2174268,8359],
+"tu as écrit la lettre d":[2182627,8098],
+"tu as écrit la lettre e":[2190725,7053],
+"tu as écrit la lettre f":[2197778,7706],
+"tu as écrit la lettre g":[2205484,7706],
+"tu as écrit la lettre h":[2213190,9012],
+"tu as écrit la lettre i":[2222202,6792],
+"tu as écrit la lettre j":[2228994,7967],
+"tu as écrit la lettre l":[2236961,7706],
+"tu as écrit la lettre m":[2244667,8228],
+"tu as écrit la lettre n":[2252895,7967],
+"tu as écrit la lettre o":[2260862,6792],
+"tu as écrit la lettre p":[2267654,8098],
+"tu as écrit la lettre r":[2275752,7706],
+"tu as écrit la lettre s":[2283458,10579],
+"tu as écrit la lettre t":[2294037,7967],
+"tu as écrit la lettre u":[2302004,7314],
+"tu as écrit la lettre v":[2309318,7706],
+"tu as écrit la lettre z":[2317024,8620],
+"tu as écrit lapin":[2325644,6661],
+"tu as écrit le chiffre 0":[2332305,9143],
+"tu as écrit le chiffre 1":[2341448,7053],
+"tu as écrit le chiffre 2":[2348501,8620],
+"tu as écrit le chiffre 3":[2357121,8490],
+"tu as écrit le chiffre 4":[2365611,9404],
+"tu as écrit le chiffre 5":[2375015,8490],
+"tu as écrit le chiffre 6":[2383505,9012],
+"tu as écrit le chiffre 7":[2392517,8098],
+"tu as écrit le chiffre 8":[2400615,8620],
+"tu as écrit le chiffre 9":[2409235,8620],
+"tu as écrit lion":[2417855,6792],
+"tu as écrit lune":[2424647,6530],
+"tu as écrit maman":[2431177,7837],
+"tu as écrit papa":[2439014,6530],
+"tu as écrit pomme":[2445544,6661],
+"tu as écrit poule":[2452205,6661],
+"tu as écrit robot":[2458866,6661],
+"tu as écrit soleil":[2465527,7706],
+"tu as écrit ton prénom":[2473233,8359],
+"tu as écrit train":[2481592,6400],
+"tu gagnes un autocollant":[2487992,7053],
+"u":[2495045,2873],
+"un":[2497918,4049],
+"une grande barre, ce sont dix carrés":[2501967,12147],
+"v":[2514114,3788],
+"w":[2517902,5616],
+"x":[2523518,4179],
+"y":[2527697,4310],
+"z":[2532007,4833],
+"zéro":[2536840,4441],
+"à demain":[2541281,4571],
+"à toi de jouer":[2545852,5486],
+"écoute bien la mélodie":[2551338,8228],
+"1 plus 1, ça fait combien":[2559566,10971],
+"1 plus 2, ça fait combien":[2570537,10710],
+"1 plus 3, ça fait combien":[2581247,11102],
+"1 plus 4, ça fait combien":[2592349,12147],
+"1 plus 5, ça fait combien":[2604496,10318],
+"1 plus 6, ça fait combien":[2614814,11755],
+"1 plus 7, ça fait combien":[2626569,11363],
+"1 plus 8, ça fait combien":[2637932,11363],
+"1 plus 9, ça fait combien":[2649295,10318],
+"2 plus 1, ça fait combien":[2659613,11886],
+"2 plus 2, ça fait combien":[2671499,10971],
+"2 plus 3, ça fait combien":[2682470,11102],
+"2 plus 4, ça fait combien":[2693572,13322],
+"2 plus 5, ça fait combien":[2706894,11755],
+"2 plus 6, ça fait combien":[2718649,10710],
+"2 plus 7, ça fait combien":[2729359,11494],
+"2 plus 8, ça fait combien":[2740853,11755],
+"3 plus 1, ça fait combien":[2752608,11102],
+"3 plus 2, ça fait combien":[2763710,10188],
+"3 plus 3, ça fait combien":[2773898,10971],
+"3 plus 4, ça fait combien":[2784869,11886],
+"3 plus 5, ça fait combien":[2796755,10449],
+"3 plus 6, ça fait combien":[2807204,10971],
+"3 plus 7, ça fait combien":[2818175,10841],
+"4 plus 1, ça fait combien":[2829016,11363],
+"4 plus 2, ça fait combien":[2840379,10710],
+"4 plus 3, ça fait combien":[2851089,11755],
+"4 plus 4, ça fait combien":[2862844,12669],
+"4 plus 5, ça fait combien":[2875513,11755],
+"4 plus 6, ça fait combien":[2887268,11233],
+"5 plus 1, ça fait combien":[2898501,11494],
+"5 plus 2, ça fait combien":[2909995,10971],
+"5 plus 3, ça fait combien":[2920966,10710],
+"5 plus 4, ça fait combien":[2931676,12016],
+"5 plus 5, ça fait combien":[2943692,11102],
+"6 plus 1, ça fait combien":[2954794,10318],
+"6 plus 2, ça fait combien":[2965112,10579],
+"6 plus 3, ça fait combien":[2975691,10318],
+"6 plus 4, ça fait combien":[2986009,11363],
+"7 plus 1, ça fait combien":[2997372,10971],
+"7 plus 2, ça fait combien":[3008343,9926],
+"7 plus 3, ça fait combien":[3018269,10579],
+"8 plus 1, ça fait combien":[3028848,10579],
+"8 plus 2, ça fait combien":[3039427,10579],
+"9 plus 1, ça fait combien":[3050006,11624],
+"compte les ballons et touche le bon chiffre":[3061630,12016],
+"compte les fraises et touche le bon chiffre":[3073646,12930],
+"compte les poissons et touche le bon chiffre":[3086576,11102],
+"compte les pommes et touche le bon chiffre":[3097678,12669],
+"compte les étoiles et touche le bon chiffre":[3110347,12800],
+"tu as 1 autocollant":[3123147,7314],
+"tu as 10 autocollants":[3130461,7184],
+"tu as 100 autocollants":[3137645,7445],
+"tu as 101 autocollants":[3145090,8620],
+"tu as 102 autocollants":[3153710,8228],
+"tu as 103 autocollants":[3161938,8098],
+"tu as 104 autocollants":[3170036,8228],
+"tu as 105 autocollants":[3178264,7837],
+"tu as 106 autocollants":[3186101,7967],
+"tu as 107 autocollants":[3194068,9012],
+"tu as 108 autocollants":[3203080,9012],
+"tu as 109 autocollants":[3212092,8359],
+"tu as 11 autocollants":[3220451,6792],
+"tu as 110 autocollants":[3227243,7967],
+"tu as 111 autocollants":[3235210,8490],
+"tu as 112 autocollants":[3243700,8882],
+"tu as 113 autocollants":[3252582,7967],
+"tu as 114 autocollants":[3260549,10318],
+"tu as 115 autocollants":[3270867,8751],
+"tu as 116 autocollants":[3279618,7445],
+"tu as 117 autocollants":[3287063,9665],
+"tu as 118 autocollants":[3296728,9404],
+"tu as 119 autocollants":[3306132,8620],
+"tu as 12 autocollants":[3314752,7053],
+"tu as 120 autocollants":[3321805,7967],
+"tu as 13 autocollants":[3329772,6922],
+"tu as 14 autocollants":[3336694,8098],
+"tu as 15 autocollants":[3344792,6661],
+"tu as 16 autocollants":[3351453,6922],
+"tu as 17 autocollants":[3358375,7184],
+"tu as 18 autocollants":[3365559,6922],
+"tu as 19 autocollants":[3372481,7837],
+"tu as 2 autocollants":[3380318,7706],
+"tu as 20 autocollants":[3388024,6661],
+"tu as 21 autocollants":[3394685,7706],
+"tu as 22 autocollants":[3402391,7575],
+"tu as 23 autocollants":[3409966,7575],
+"tu as 24 autocollants":[3417541,7184],
+"tu as 25 autocollants":[3424725,7575],
+"tu as 26 autocollants":[3432300,7837],
+"tu as 27 autocollants":[3440137,7314],
+"tu as 28 autocollants":[3447451,7837],
+"tu as 29 autocollants":[3455288,7445],
+"tu as 3 autocollants":[3462733,6922],
+"tu as 30 autocollants":[3469655,8359],
+"tu as 31 autocollants":[3478014,8751],
+"tu as 32 autocollants":[3486765,9012],
+"tu as 33 autocollants":[3495777,8620],
+"tu as 34 autocollants":[3504397,8359],
+"tu as 35 autocollants":[3512756,8228],
+"tu as 36 autocollants":[3520984,8490],
+"tu as 37 autocollants":[3529474,7967],
+"tu as 38 autocollants":[3537441,9143],
+"tu as 39 autocollants":[3546584,8359],
+"tu as 4 autocollants":[3554943,7575],
+"tu as 40 autocollants":[3562518,7314],
+"tu as 41 autocollants":[3569832,8882],
+"tu as 42 autocollants":[3578714,8751],
+"tu as 43 autocollants":[3587465,8228],
+"tu as 44 autocollants":[3595693,8751],
+"tu as 45 autocollants":[3604444,8751],
+"tu as 46 autocollants":[3613195,9012],
+"tu as 47 autocollants":[3622207,7967],
+"tu as 48 autocollants":[3630174,8620],
+"tu as 49 autocollants":[3638794,9273],
+"tu as 5 autocollants":[3648067,6792],
+"tu as 50 autocollants":[3654859,8620],
+"tu as 51 autocollants":[3663479,9535],
+"tu as 52 autocollants":[3673014,9796],
+"tu as 53 autocollants":[3682810,9404],
+"tu as 54 autocollants":[3692214,8751],
+"tu as 55 autocollants":[3700965,9273],
+"tu as 56 autocollants":[3710238,8882],
+"tu as 57 autocollants":[3719120,8098],
+"tu as 58 autocollants":[3727218,9404],
+"tu as 59 autocollants":[3736622,9273],
+"tu as 6 autocollants":[3745895,7314],
+"tu as 60 autocollants":[3753209,7837],
+"tu as 61 autocollants":[3761046,8490],
+"tu as 62 autocollants":[3769536,9143],
+"tu as 63 autocollants":[3778679,8490],
+"tu as 64 autocollants":[3787169,8751],
+"tu as 65 autocollants":[3795920,8620],
+"tu as 66 autocollants":[3804540,8620],
+"tu as 67 autocollants":[3813160,8228],
+"tu as 68 autocollants":[3821388,9535],
+"tu as 69 autocollants":[3830923,8882],
+"tu as 7 autocollants":[3839805,7575],
+"tu as 70 autocollants":[3847380,8751],
+"tu as 71 autocollants":[3856131,8620],
+"tu as 72 autocollants":[3864751,8882],
+"tu as 73 autocollants":[3873633,8620],
+"tu as 74 autocollants":[3882253,10710],
+"tu as 75 autocollants":[3892963,8751],
+"tu as 76 autocollants":[3901714,8490],
+"tu as 77 autocollants":[3910204,9273],
+"tu as 78 autocollants":[3919477,9143],
+"tu as 79 autocollants":[3928620,9535],
+"tu as 8 autocollants":[3938155,6661],
+"tu as 80 autocollants":[3944816,8359],
+"tu as 81 autocollants":[3953175,8228],
+"tu as 82 autocollants":[3961403,9143],
+"tu as 83 autocollants":[3970546,8882],
+"tu as 84 autocollants":[3979428,8751],
+"tu as 85 autocollants":[3988179,9143],
+"tu as 86 autocollants":[3997322,9012],
+"tu as 87 autocollants":[4006334,9012],
+"tu as 88 autocollants":[4015346,8751],
+"tu as 89 autocollants":[4024097,7967],
+"tu as 9 autocollants":[4032064,6661],
+"tu as 90 autocollants":[4038725,8620],
+"tu as 91 autocollants":[4047345,8620],
+"tu as 92 autocollants":[4055965,9404],
+"tu as 93 autocollants":[4065369,8882],
+"tu as 94 autocollants":[4074251,9273],
+"tu as 95 autocollants":[4083524,8751],
+"tu as 96 autocollants":[4092275,9273],
+"tu as 97 autocollants":[4101548,9273],
+"tu as 98 autocollants":[4110821,9926],
+"tu as 99 autocollants":[4120747,9143],
+"quelle lettre se cache entre a et c":[4129890,9796],
+"quelle lettre se cache entre b et d":[4139686,10710],
+"quelle lettre se cache entre c et e":[4150396,10188],
+"quelle lettre se cache entre d et f":[4160584,10318],
+"quelle lettre se cache entre e et g":[4170902,9796],
+"quelle lettre se cache entre f et h":[4180698,10318],
+"quelle lettre se cache entre g et i":[4191016,11233],
+"quelle lettre se cache entre h et j":[4202249,10318],
+"quelle lettre se cache entre i et k":[4212567,9665],
+"quelle lettre se cache entre j et l":[4222232,13061],
+"quelle lettre se cache entre k et m":[4235293,10971],
+"quelle lettre se cache entre l et n":[4246264,9796],
+"quelle lettre se cache entre m et o":[4256060,9926],
+"quelle lettre se cache entre n et p":[4265986,10318],
+"quelle lettre se cache entre o et q":[4276304,11624],
+"quelle lettre se cache entre p et r":[4287928,12277],
+"quelle lettre se cache entre q et s":[4300205,12539],
+"quelle lettre se cache entre r et t":[4312744,9796],
+"quelle lettre se cache entre s et u":[4322540,10318],
+"quelle lettre se cache entre t et v":[4332858,10449],
+"quelle lettre se cache entre u et w":[4343307,12147],
+"quelle lettre se cache entre v et x":[4355454,11755],
+"quelle lettre se cache entre w et y":[4367209,16196],
+"quelle lettre se cache entre x et z":[4383405,11624],
+"quelle lettre vient après a":[4395029,8098],
+"quelle lettre vient après b":[4403127,7706],
+"quelle lettre vient après c":[4410833,8098],
+"quelle lettre vient après d":[4418931,7445],
+"quelle lettre vient après e":[4426376,8098],
+"quelle lettre vient après f":[4434474,8620],
+"quelle lettre vient après g":[4443094,8098],
+"quelle lettre vient après h":[4451192,9012],
+"quelle lettre vient après i":[4460204,7314],
+"quelle lettre vient après j":[4467518,7445],
+"quelle lettre vient après k":[4474963,7967],
+"quelle lettre vient après l":[4482930,9012],
+"quelle lettre vient après m":[4491942,8620],
+"quelle lettre vient après n":[4500562,8882],
+"quelle lettre vient après o":[4509444,7967],
+"quelle lettre vient après p":[4517411,8098],
+"quelle lettre vient après q":[4525509,7575],
+"quelle lettre vient après r":[4533084,8490],
+"quelle lettre vient après s":[4541574,10449],
+"quelle lettre vient après t":[4552023,8228],
+"quelle lettre vient après u":[4560251,7575],
+"quelle lettre vient après v":[4567826,7837],
+"quelle lettre vient après w":[4575663,9665],
+"quelle lettre vient après x":[4585328,9404],
+"quelle lettre vient après y":[4594732,9796],
+"quelle lettre vient avant b":[4604528,7575],
+"quelle lettre vient avant c":[4612103,8490],
+"quelle lettre vient avant d":[4620593,8228],
+"quelle lettre vient avant e":[4628821,7706],
+"quelle lettre vient avant f":[4636527,7837],
+"quelle lettre vient avant g":[4644364,8228],
+"quelle lettre vient avant h":[4652592,9012],
+"quelle lettre vient avant i":[4661604,7575],
+"quelle lettre vient avant j":[4669179,7706],
+"quelle lettre vient avant k":[4676885,7706],
+"quelle lettre vient avant l":[4684591,8098],
+"quelle lettre vient avant m":[4692689,8490],
+"quelle lettre vient avant n":[4701179,8098],
+"quelle lettre vient avant o":[4709277,7575],
+"quelle lettre vient avant p":[4716852,8098],
+"quelle lettre vient avant q":[4724950,7575],
+"quelle lettre vient avant r":[4732525,8228],
+"quelle lettre vient avant s":[4740753,10188],
+"quelle lettre vient avant t":[4750941,8098],
+"quelle lettre vient avant u":[4759039,7575],
+"quelle lettre vient avant v":[4766614,8228],
+"quelle lettre vient avant w":[4774842,9665],
+"quelle lettre vient avant x":[4784507,9012],
+"quelle lettre vient avant y":[4793519,9796],
+"quelle lettre vient avant z":[4803315,8751],
+"l'abeille":[4812066,5224],
+"l'aigle":[4817290,4571],
+"l'ambulance":[4821861,6400],
+"l'araignée":[4828261,5616],
+"l'arbre":[4833877,5355],
+"l'arc-en-ciel":[4839232,6661],
+"l'avion":[4845893,4310],
+"l'escargot":[4850203,5877],
+"l'hippopotame":[4856080,6530],
+"l'hélicoptère":[4862610,6530],
+"l'ours":[4869140,4833],
+"l'ourson en peluche":[4873973,7445],
+"l'écureuil":[4881418,6400],
+"l'éléphant":[4887818,5224],
+"l'étoile":[4893042,5355],
+"la baleine":[4898397,5486],
+"la banane":[4903883,5616],
+"la carotte":[4909499,5747],
+"la chauve-souris":[4915246,5877],
+"la chenille":[4921123,5747],
+"la chouette":[4926870,5616],
+"la coccinelle":[4932486,6792],
+"la coupe":[4939278,5224],
+"la couronne":[4944502,5616],
+"la fraise":[4950118,6008],
+"la fusée":[4956126,4963],
+"la girafe":[4961089,5616],
+"la glace":[4966705,5747],
+"la grenouille":[4972452,5747],
+"la guitare":[4978199,5616],
+"la licorne":[4983815,6139],
+"la loutre":[4989954,5224],
+"la lune":[4995178,5094],
+"la moto":[5000272,5094],
+"la palette de peinture":[5005366,8490],
+"la pastèque":[5013856,6008],
+"la pieuvre":[5019864,5747],
+"la pizza":[5025611,5094],
+"la planète":[5030705,6008],
+"la pomme":[5036713,4963],
+"la soucoupe volante":[5041676,7445],
+"la souris":[5049121,5094],
+"la sucette":[5054215,5094],
+"la tortue":[5059309,5224],
+"la trompette":[5064533,5486],
+"la trottinette":[5070019,5877],
+"la vache":[5075896,5486],
+"la vague":[5081382,5747],
+"la voiture de course":[5087129,8228],
+"la voiture de police":[5095357,7967],
+"le ballon":[5103324,4571],
+"le ballon de foot":[5107895,7053],
+"le bateau":[5114948,5094],
+"le biscuit":[5120042,4963],
+"le bonhomme de neige":[5125005,7575],
+"le bus":[5132580,4963],
+"le cadeau":[5137543,4833],
+"le calamar":[5142376,6400],
+"le camion de pompiers":[5148776,8359],
+"le canard":[5157135,5486],
+"le cerf":[5162621,5094],
+"le cerf-volant":[5167715,6008],
+"le champignon":[5173723,5877],
+"le chat":[5179600,4441],
+"le cheval":[5184041,6008],
+"le chien":[5190049,4441],
+"le château":[5194490,5224],
+"le cochon":[5199714,4833],
+"le coq":[5204547,4179],
+"le crabe":[5208726,4963],
+"le crocodile":[5213689,7053],
+"le cygne":[5220742,5224],
+"le dauphin":[5225966,5094],
+"le dinosaure":[5231060,6661],
+"le diplodocus":[5237721,7184],
+"le dragon":[5244905,5094],
+"le dromadaire":[5249999,6530],
+"le flamant rose":[5256529,7575],
+"le gâteau":[5264104,5094],
+"le hamster":[5269198,6139],
+"le homard":[5275337,6530],
+"le hors-bord":[5281867,7575],
+"le hérisson":[5289442,6792],
+"le kangourou":[5296234,5747],
+"le koala":[5301981,4702],
+"le lama":[5306683,4571],
+"le lapin":[5311254,4702],
+"le lion":[5315956,4441],
+"le loup":[5320397,4049],
+"le lézard":[5324446,5616],
+"le manchot":[5330062,5094],
+"le manège":[5335156,5877],
+"le mouton":[5341033,5094],
+"le panda":[5346127,4833],
+"le paon":[5350960,4179],
+"le papillon":[5355139,5224],
+"le paquebot":[5360363,5355],
+"le paresseux":[5365718,5616],
+"le perroquet":[5371334,5747],
+"le petit gâteau":[5377081,6269],
+"le piano":[5383350,5224],
+"le poisson clown":[5388574,6792],
+"le poisson-globe":[5395366,7314],
+"le poussin":[5402680,4833],
+"le renard":[5407513,5355],
+"le requin":[5412868,4702],
+"le rhinocéros":[5417570,7967],
+"le sanglier":[5425537,6008],
+"le scooter":[5431545,5355],
+"le scorpion":[5436900,5616],
+"le serpent":[5442516,5486],
+"le soleil":[5448002,5616],
+"le tambour":[5453618,5747],
+"le tigre":[5459365,5747],
+"le tournesol":[5465112,6922],
+"le tracteur":[5472034,6008],
+"le train":[5478042,4310],
+"le vélo":[5482352,4702],
+"le zèbre":[5487054,5486],
+"les cerises":[5492540,5486],
+"huit":[5498026,4441],
+"mets cinq ballons dans le panier":[5502467,9143],
+"mets cinq fraises dans le panier":[5511610,9796],
+"mets cinq poissons dans le panier":[5521406,9665],
+"mets cinq pommes dans le panier":[5531071,9143],
+"mets cinq étoiles dans le panier":[5540214,9665],
+"mets deux ballons dans le panier":[5549879,9012],
+"mets deux fraises dans le panier":[5558891,9926],
+"mets deux poissons dans le panier":[5568817,9012],
+"mets deux pommes dans le panier":[5577829,8490],
+"mets deux étoiles dans le panier":[5586319,9143],
+"mets huit ballons dans le panier":[5595462,10710],
+"mets huit fraises dans le panier":[5606172,9143],
+"mets huit poissons dans le panier":[5615315,11755],
+"mets huit pommes dans le panier":[5627070,9143],
+"mets huit étoiles dans le panier":[5636213,8882],
+"mets neuf ballons dans le panier":[5645095,9012],
+"mets neuf fraises dans le panier":[5654107,9535],
+"mets neuf poissons dans le panier":[5663642,9012],
+"mets neuf pommes dans le panier":[5672654,9143],
+"mets neuf étoiles dans le panier":[5681797,9012],
+"mets quatre ballons dans le panier":[5690809,9796],
+"mets quatre fraises dans le panier":[5700605,10841],
+"mets quatre poissons dans le panier":[5711446,10188],
+"mets quatre pommes dans le panier":[5721634,9796],
+"mets quatre étoiles dans le panier":[5731430,9404],
+"mets sept ballons dans le panier":[5740834,9143],
+"mets sept fraises dans le panier":[5749977,9665],
+"mets sept poissons dans le panier":[5759642,8751],
+"mets sept pommes dans le panier":[5768393,8882],
+"mets sept étoiles dans le panier":[5777275,8882],
+"mets six ballons dans le panier":[5786157,8882],
+"mets six fraises dans le panier":[5795039,9143],
+"mets six poissons dans le panier":[5804182,8620],
+"mets six pommes dans le panier":[5812802,8882],
+"mets six étoiles dans le panier":[5821684,9143],
+"mets trois ballons dans le panier":[5830827,9143],
+"mets trois fraises dans le panier":[5839970,8882],
+"mets trois poissons dans le panier":[5848852,9273],
+"mets trois pommes dans le panier":[5858125,8359],
+"mets trois étoiles dans le panier":[5866484,9273],
+"sept":[5875757,4441],
+"six":[5880198,4571],
+"touche cinq fois l'étoile":[5884769,8228],
+"touche cinq fois la pomme":[5892997,8098],
+"touche cinq fois le ballon":[5901095,7053],
+"touche cinq fois le chat":[5908148,7314],
+"touche deux fois l'étoile":[5915462,8228],
+"touche deux fois la pomme":[5923690,7967],
+"touche deux fois le ballon":[5931657,7184],
+"touche deux fois le chat":[5938841,7053],
+"touche quatre fois l'étoile":[5945894,8882],
+"touche quatre fois la pomme":[5954776,9273],
+"touche quatre fois le ballon":[5964049,7837],
+"touche quatre fois le chat":[5971886,7706],
+"touche sept fois l'étoile":[5979592,8751],
+"touche sept fois la pomme":[5988343,7967],
+"touche sept fois le ballon":[5996310,8228],
+"touche sept fois le chat":[6004538,7575],
+"touche six fois l'étoile":[6012113,7967],
+"touche six fois la pomme":[6020080,8490],
+"touche six fois le ballon":[6028570,7575],
+"touche six fois le chat":[6036145,6922],
+"touche trois fois l'étoile":[6043067,8620],
+"touche trois fois la pomme":[6051687,7837],
+"touche trois fois le ballon":[6059524,7053],
+"touche trois fois le chat":[6066577,7314],
+"touche une fois l'étoile":[6073891,7837],
+"touche une fois la pomme":[6081728,7314],
+"touche une fois le ballon":[6089042,7314],
+"touche une fois le chat":[6096356,6400],
+"comment hugo va-t-il au parc":[6102756,8751],
+"dans quoi voyage papa":[6111507,7837],
+"elle croque dedans":[6119344,6530],
+"elle l'arrose chaque jour":[6125874,8228],
+"elle ouvre le frigo et prend une pomme":[6134102,13322],
+"elle voit la lune briller":[6147424,7837],
+"hugo prend son vélo":[6155261,7706],
+"il construit un grand château de sable":[6162967,11886],
+"il grimpe très vite sur l'arbre":[6174853,10710],
+"il met sa ceinture":[6185563,7837],
+"il met son bonnet et son écharpe":[6193400,12539],
+"il roule jusqu'au parc":[6205939,8882],
+"il souffle les bougies de son gâteau":[6214821,11233],
+"le chat a peur du chien":[6226054,7706],
+"le petit lapin a très froid":[6233760,8359],
+"lou regarde le ciel la nuit":[6242119,9535],
+"mia a faim":[6251654,4833],
+"nina plante une graine dans la terre":[6256487,10579],
+"où monte le chat":[6267066,5747],
+"papa prend sa voiture pour aller au travail":[6272813,12930],
+"qu'est-ce que lou voit dans le ciel":[6285743,8882],
+"qu'est-ce qui pousse":[6294625,6008],
+"que construit tom":[6300633,6922],
+"que mange mia":[6307555,5355],
+"que met le lapin autour du cou":[6312910,9926],
+"que souffle théo sur son gâteau":[6322836,9665],
+"théo fête son anniversaire":[6332501,9012],
+"tom va à la plage avec son seau":[6341513,11363],
+"une fleur pousse":[6352876,7314],
+"écoute bien l'histoire":[6360190,9012],
+"ajoutes-en":[6369202,5224],
+"choisis 10 cubes, puis appuie sur le bouton vert":[6374426,15412],
+"choisis 11 cubes, puis appuie sur le bouton vert":[6389838,16718],
+"choisis 12 cubes, puis appuie sur le bouton vert":[6406556,16979],
+"choisis 13 cubes, puis appuie sur le bouton vert":[6423535,18024],
+"choisis 14 cubes, puis appuie sur le bouton vert":[6441559,18155],
+"choisis 15 cubes, puis appuie sur le bouton vert":[6459714,17371],
+"choisis 16 cubes, puis appuie sur le bouton vert":[6477085,17110],
+"choisis 17 cubes, puis appuie sur le bouton vert":[6494195,18677],
+"choisis 18 cubes, puis appuie sur le bouton vert":[6512872,16065],
+"choisis 19 cubes, puis appuie sur le bouton vert":[6528937,17371],
+"choisis 2 cubes, puis appuie sur le bouton vert":[6546308,16457],
+"choisis 20 cubes, puis appuie sur le bouton vert":[6562765,16457],
+"choisis 3 cubes, puis appuie sur le bouton vert":[6579222,18808],
+"choisis 4 cubes, puis appuie sur le bouton vert":[6598030,16979],
+"choisis 5 cubes, puis appuie sur le bouton vert":[6615009,17241],
+"choisis 6 cubes, puis appuie sur le bouton vert":[6632250,16588],
+"choisis 7 cubes, puis appuie sur le bouton vert":[6648838,17241],
+"choisis 8 cubes, puis appuie sur le bouton vert":[6666079,16196],
+"choisis 9 cubes, puis appuie sur le bouton vert":[6682275,16718],
+"fais le nombre 10 avec les cubes":[6698993,9796],
+"fais le nombre 11 avec les cubes":[6708789,9404],
+"fais le nombre 12 avec les cubes":[6718193,10057],
+"fais le nombre 13 avec les cubes":[6728250,10579],
+"fais le nombre 14 avec les cubes":[6738829,11494],
+"fais le nombre 15 avec les cubes":[6750323,10449],
+"fais le nombre 16 avec les cubes":[6760772,9926],
+"fais le nombre 17 avec les cubes":[6770698,10449],
+"fais le nombre 18 avec les cubes":[6781147,10971],
+"fais le nombre 19 avec les cubes":[6792118,10710],
+"fais le nombre 2 avec les cubes":[6802828,9665],
+"fais le nombre 20 avec les cubes":[6812493,9926],
+"fais le nombre 3 avec les cubes":[6822419,10449],
+"fais le nombre 4 avec les cubes":[6832868,10579],
+"fais le nombre 5 avec les cubes":[6843447,10579],
+"fais le nombre 6 avec les cubes":[6854026,10449],
+"fais le nombre 7 avec les cubes":[6864475,10449],
+"fais le nombre 8 avec les cubes":[6874924,9796],
+"fais le nombre 9 avec les cubes":[6884720,10449],
+"il en faut 15":[6895169,6922],
+"il en faut 4":[6902091,6792],
+"il en faut 7":[6908883,5747],
+"tu as 14 cubes":[6914630,9273],
+"tu as 3 cubes":[6923903,6530],
+"tu as 6 cubes":[6930433,6139],
+"10, c'est 1 et combien":[6936572,9535],
+"10, c'est 2 et combien":[6946107,9926],
+"10, c'est 3 et combien":[6956033,10449],
+"10, c'est 4 et combien":[6966482,9926],
+"10, c'est 5 et combien":[6976408,10710],
+"10, c'est 6 et combien":[6987118,10449],
+"10, c'est 7 et combien":[6997567,10188],
+"10, c'est 8 et combien":[7007755,10188],
+"10, c'est 9 et combien":[7017943,9665],
+"3, c'est 1 et combien":[7027608,10318],
+"3, c'est 2 et combien":[7037926,11102],
+"4, c'est 1 et combien":[7049028,10318],
+"4, c'est 2 et combien":[7059346,10841],
+"4, c'est 3 et combien":[7070187,10579],
+"5, c'est 1 et combien":[7080766,10188],
+"5, c'est 2 et combien":[7090954,10841],
+"5, c'est 3 et combien":[7101795,10971],
+"5, c'est 4 et combien":[7112766,11624],
+"6, c'est 1 et combien":[7124390,9926],
+"6, c'est 2 et combien":[7134316,11233],
+"6, c'est 3 et combien":[7145549,10971],
+"6, c'est 4 et combien":[7156520,9926],
+"6, c'est 5 et combien":[7166446,11102],
+"7, c'est 1 et combien":[7177548,10579],
+"7, c'est 2 et combien":[7188127,11233],
+"7, c'est 3 et combien":[7199360,10318],
+"7, c'est 4 et combien":[7209678,10971],
+"7, c'est 5 et combien":[7220649,10971],
+"7, c'est 6 et combien":[7231620,10841],
+"8, c'est 1 et combien":[7242461,10188],
+"8, c'est 2 et combien":[7252649,9926],
+"8, c'est 3 et combien":[7262575,10710],
+"8, c'est 4 et combien":[7273285,9926],
+"8, c'est 5 et combien":[7283211,10841],
+"8, c'est 6 et combien":[7294052,11102],
+"8, c'est 7 et combien":[7305154,10449],
+"9, c'est 1 et combien":[7315603,9535],
+"9, c'est 2 et combien":[7325138,10318],
+"9, c'est 3 et combien":[7335456,10971],
+"9, c'est 4 et combien":[7346427,10057],
+"9, c'est 5 et combien":[7356484,10449],
+"9, c'est 6 et combien":[7366933,10318],
+"9, c'est 7 et combien":[7377251,9404],
+"9, c'est 8 et combien":[7386655,10057],
+"compte bien et touche le bon chiffre":[7396712,11494],
+"c'est son anniversaire":[7408206,7445],
+"comment se sent-il":[7415651,6792],
+"il a couru toute la journée":[7422443,9535],
+"il est très tard et il bâille":[7431978,12016],
+"il reçoit un beau cadeau":[7443994,8359],
+"il y a un gros orage la nuit":[7452353,10318],
+"son ballon s'est envolé":[7462671,8359],
+"son doudou est perdu":[7471030,7706],
+"son frère a cassé sa tour":[7478736,9012],
+"un copain lui a pris sa place":[7487748,10188],
+"un feu d'artifice éclate":[7497936,8359],
+"un gros chien aboie très fort":[7506295,10057],
+"une boîte surprise s'ouvre d'un coup":[7516352,13322],
+"est-ce que ça flotte ou est-ce que ça coule":[7529674,12408],
+"l'ancre est mis dans l'eau":[7542082,7314],
+"la brique est mis dans l'eau":[7549396,7575],
+"la clé est mis dans l'eau":[7556971,8228],
+"la cuillère est mis dans l'eau":[7565199,10971],
+"la feuille est mis dans l'eau":[7576170,10579],
+"le ballon est mis dans l'eau":[7586749,7837],
+"le bateau est mis dans l'eau":[7594586,7967],
+"le canard est mis dans l'eau":[7602553,8359],
+"le canoë est mis dans l'eau":[7610912,8882],
+"le marteau est mis dans l'eau":[7619794,8359],
+"où vit l'éléphant":[7628153,6269],
+"où vit la baleine":[7634422,6792],
+"où vit la chouette":[7641214,6139],
+"où vit la girafe":[7647353,6269],
+"où vit la pieuvre":[7653622,7184],
+"où vit le cerf":[7660806,6269],
+"où vit le chameau":[7667075,5747],
+"où vit le dauphin":[7672822,6400],
+"où vit le gorille":[7679222,6530],
+"où vit le hérisson":[7685752,6661],
+"où vit le lion":[7692413,5486],
+"où vit le manchot":[7697899,6269],
+"où vit le perroquet":[7704168,6269],
+"où vit le phoque":[7710437,6008],
+"où vit le renard":[7716445,6139],
+"où vit le requin":[7722584,6139],
+"où vit le scorpion":[7728723,6530],
+"où vit le singe":[7735253,6530],
+"où vit le tigre":[7741783,6530],
+"où vit le zèbre":[7748313,6661],
+"par quelle lettre commence le mot avion":[7754974,10971],
+"par quelle lettre commence le mot banane":[7765945,12016],
+"par quelle lettre commence le mot bateau":[7777961,11233],
+"par quelle lettre commence le mot bus":[7789194,11363],
+"par quelle lettre commence le mot canard":[7800557,11494],
+"par quelle lettre commence le mot chat":[7812051,10579],
+"par quelle lettre commence le mot chien":[7822630,10449],
+"par quelle lettre commence le mot citron":[7833079,11624],
+"par quelle lettre commence le mot cochon":[7844703,11363],
+"par quelle lettre commence le mot fraise":[7856066,11886],
+"par quelle lettre commence le mot grenouille":[7867952,11886],
+"par quelle lettre commence le mot hélicoptère":[7879838,12930],
+"par quelle lettre commence le mot lapin":[7892768,11233],
+"par quelle lettre commence le mot lion":[7904001,10188],
+"par quelle lettre commence le mot moto":[7914189,11233],
+"par quelle lettre commence le mot orange":[7925422,12277],
+"par quelle lettre commence le mot pastèque":[7937699,12408],
+"par quelle lettre commence le mot poire":[7950107,11102],
+"par quelle lettre commence le mot poisson":[7961209,11494],
+"par quelle lettre commence le mot pomme":[7972703,11233],
+"par quelle lettre commence le mot poule":[7983936,11886],
+"par quelle lettre commence le mot pêche":[7995822,11755],
+"par quelle lettre commence le mot raisin":[8007577,10971],
+"par quelle lettre commence le mot singe":[8018548,12016],
+"par quelle lettre commence le mot tracteur":[8030564,11886],
+"par quelle lettre commence le mot train":[8042450,11102],
+"par quelle lettre commence le mot vache":[8053552,11755],
+"par quelle lettre commence le mot voiture":[8065307,11886],
+"par quelle lettre commence le mot vélo":[8077193,10841],
+"par quelle lettre commence le mot éléphant":[8088034,11755],
+"après la sieste, je joue dans le jardin":[8099789,14498],
+"c'est l'heure du déjeuner":[8114287,7837],
+"c'est l'heure du dîner":[8122124,6269],
+"c'est l'heure du goûter":[8128393,6530],
+"je dors profondément dans mon lit":[8134923,9926],
+"je pars à l'école avec mon cartable":[8144849,11233],
+"je prends mon bain avant de dormir":[8156082,10449],
+"je prends mon petit-déjeuner":[8166531,8620],
+"le coq chante, c'est le réveil":[8175151,12669],
+"le soleil est tout en haut du ciel":[8187820,13322],
+"les étoiles brillent dans le ciel noir":[8201142,12539],
+"papa lit une histoire avant de dormir":[8213681,12800],
+"quel moment de la journée est-ce":[8226481,8228],
+"génial":[8234709,5355],
+"où est la lettre a":[8240064,5486],
+"où est la lettre b":[8245550,6269],
+"où est la lettre c":[8251819,6400],
+"où est la lettre d":[8258219,6008],
+"où est la lettre e":[8264227,5486],
+"où est la lettre f":[8269713,6139],
+"où est la lettre g":[8275852,6269],
+"où est la lettre h":[8282121,6792],
+"où est la lettre i":[8288913,5486],
+"où est la lettre j":[8294399,6139],
+"où est la lettre l":[8300538,6400],
+"où est la lettre m":[8306938,6269],
+"où est la lettre n":[8313207,6661],
+"où est la lettre o":[8319868,5747],
+"où est la lettre p":[8325615,6139],
+"où est la lettre q":[8331754,6139],
+"où est la lettre r":[8337893,6139],
+"où est la lettre s":[8344032,6661],
+"où est la lettre t":[8350693,6269],
+"où est la lettre u":[8356962,5616],
+"où est la lettre v":[8362578,6269],
+"trouve la lettre attachée qui va avec la grande lettre a":[8368847,14498],
+"trouve la lettre attachée qui va avec la grande lettre b":[8383345,16065],
+"trouve la lettre attachée qui va avec la grande lettre d":[8399410,14759],
+"trouve la lettre attachée qui va avec la grande lettre e":[8414169,14498],
+"trouve la lettre attachée qui va avec la grande lettre f":[8428667,14237],
+"trouve la lettre attachée qui va avec la grande lettre g":[8442904,16588],
+"trouve la lettre attachée qui va avec la grande lettre h":[8459492,16718],
+"trouve la lettre attachée qui va avec la grande lettre j":[8476210,15020],
+"trouve la lettre attachée qui va avec la grande lettre l":[8491230,15673],
+"trouve la lettre attachée qui va avec la grande lettre m":[8506903,16718],
+"trouve la lettre attachée qui va avec la grande lettre n":[8523621,14890],
+"trouve la lettre attachée qui va avec la grande lettre o":[8538511,14628],
+"trouve la lettre attachée qui va avec la grande lettre q":[8553139,15020],
+"trouve la lettre attachée qui va avec la grande lettre r":[8568159,15673],
+"trouve la lettre attachée qui va avec la grande lettre s":[8583832,16979],
+"trouve la lettre attachée qui va avec la grande lettre t":[8600811,16065],
+"trouve la lettre attachée qui va avec la grande lettre u":[8616876,14367],
+"trouve la lettre attachée qui va avec la grande lettre v":[8631243,14890],
+"trouve la lettre attachée qui va avec la grande lettre z":[8646133,17763],
+"trouve la petite lettre qui va avec la grande lettre a":[8663896,16065],
+"trouve la petite lettre qui va avec la grande lettre b":[8679961,16065],
+"trouve la petite lettre qui va avec la grande lettre d":[8696026,16196],
+"trouve la petite lettre qui va avec la grande lettre e":[8712222,16065],
+"trouve la petite lettre qui va avec la grande lettre f":[8728287,16326],
+"trouve la petite lettre qui va avec la grande lettre g":[8744613,16979],
+"trouve la petite lettre qui va avec la grande lettre h":[8761592,16718],
+"trouve la petite lettre qui va avec la grande lettre j":[8778310,15935],
+"trouve la petite lettre qui va avec la grande lettre l":[8794245,16457],
+"trouve la petite lettre qui va avec la grande lettre m":[8810702,16588],
+"trouve la petite lettre qui va avec la grande lettre n":[8827290,15804],
+"trouve la petite lettre qui va avec la grande lettre o":[8843094,15673],
+"trouve la petite lettre qui va avec la grande lettre q":[8858767,16326],
+"trouve la petite lettre qui va avec la grande lettre r":[8875093,16065],
+"trouve la petite lettre qui va avec la grande lettre s":[8891158,16196],
+"trouve la petite lettre qui va avec la grande lettre t":[8907354,15804],
+"trouve la petite lettre qui va avec la grande lettre u":[8923158,16065],
+"trouve la petite lettre qui va avec la grande lettre v":[8939223,15935],
+"trouve la petite lettre qui va avec la grande lettre z":[8955158,17763],
+"quel nombre se cache entre 1 et 3":[8972921,10188],
+"quel nombre se cache entre 10 et 12":[8983109,11624],
+"quel nombre se cache entre 11 et 13":[8994733,11755],
+"quel nombre se cache entre 12 et 14":[9006488,12408],
+"quel nombre se cache entre 13 et 15":[9018896,13192],
+"quel nombre se cache entre 14 et 16":[9032088,13584],
+"quel nombre se cache entre 15 et 17":[9045672,12669],
+"quel nombre se cache entre 16 et 18":[9058341,14106],
+"quel nombre se cache entre 17 et 19":[9072447,12800],
+"quel nombre se cache entre 18 et 20":[9085247,12147],
+"quel nombre se cache entre 19 et 21":[9097394,12930],
+"quel nombre se cache entre 2 et 4":[9110324,11494],
+"quel nombre se cache entre 20 et 22":[9121818,11755],
+"quel nombre se cache entre 21 et 23":[9133573,13322],
+"quel nombre se cache entre 22 et 24":[9146895,13845],
+"quel nombre se cache entre 23 et 25":[9160740,14106],
+"quel nombre se cache entre 24 et 26":[9174846,16065],
+"quel nombre se cache entre 25 et 27":[9190911,14106],
+"quel nombre se cache entre 26 et 28":[9205017,16457],
+"quel nombre se cache entre 27 et 29":[9221474,13322],
+"quel nombre se cache entre 28 et 30":[9234796,14367],
+"quel nombre se cache entre 3 et 5":[9249163,12800],
+"quel nombre se cache entre 4 et 6":[9261963,11755],
+"quel nombre se cache entre 5 et 7":[9273718,12147],
+"quel nombre se cache entre 6 et 8":[9285865,14367],
+"quel nombre se cache entre 7 et 9":[9300232,10710],
+"quel nombre se cache entre 8 et 10":[9310942,12930],
+"quel nombre se cache entre 9 et 11":[9323872,12277],
+"quel nombre vient après 1":[9336149,8228],
+"quel nombre vient après 10":[9344377,8882],
+"quel nombre vient après 11":[9353259,9926],
+"quel nombre vient après 12":[9363185,9535],
+"quel nombre vient après 13":[9372720,9143],
+"quel nombre vient après 14":[9381863,9926],
+"quel nombre vient après 15":[9391789,9665],
+"quel nombre vient après 16":[9401454,9665],
+"quel nombre vient après 17":[9411119,9926],
+"quel nombre vient après 18":[9421045,9796],
+"quel nombre vient après 19":[9430841,9535],
+"quel nombre vient après 2":[9440376,7967],
+"quel nombre vient après 20":[9448343,8228],
+"quel nombre vient après 21":[9456571,9535],
+"quel nombre vient après 22":[9466106,9273],
+"quel nombre vient après 23":[9475379,9404],
+"quel nombre vient après 24":[9484783,10188],
+"quel nombre vient après 25":[9494971,8751],
+"quel nombre vient après 26":[9503722,9926],
+"quel nombre vient après 27":[9513648,10057],
+"quel nombre vient après 28":[9523705,9535],
+"quel nombre vient après 29":[9533240,9404],
+"quel nombre vient après 3":[9542644,8098],
+"quel nombre vient après 4":[9550742,9273],
+"quel nombre vient après 5":[9560015,9143],
+"quel nombre vient après 6":[9569158,9796],
+"quel nombre vient après 7":[9578954,9273],
+"quel nombre vient après 8":[9588227,9404],
+"quel nombre vient après 9":[9597631,8490],
+"quel nombre vient avant 10":[9606121,8490],
+"quel nombre vient avant 11":[9614611,9273],
+"quel nombre vient avant 12":[9623884,8751],
+"quel nombre vient avant 13":[9632635,9404],
+"quel nombre vient avant 14":[9642039,9926],
+"quel nombre vient avant 15":[9651965,9535],
+"quel nombre vient avant 16":[9661500,9143],
+"quel nombre vient avant 17":[9670643,9665],
+"quel nombre vient avant 18":[9680308,9404],
+"quel nombre vient avant 19":[9689712,9273],
+"quel nombre vient avant 2":[9698985,7837],
+"quel nombre vient avant 20":[9706822,7706],
+"quel nombre vient avant 21":[9714528,9273],
+"quel nombre vient avant 22":[9723801,9535],
+"quel nombre vient avant 23":[9733336,9404],
+"quel nombre vient avant 24":[9742740,10057],
+"quel nombre vient avant 25":[9752797,9665],
+"quel nombre vient avant 26":[9762462,10057],
+"quel nombre vient avant 27":[9772519,10188],
+"quel nombre vient avant 28":[9782707,10057],
+"quel nombre vient avant 29":[9792764,9143],
+"quel nombre vient avant 3":[9801907,7967],
+"quel nombre vient avant 30":[9809874,9012],
+"quel nombre vient avant 4":[9818886,8620],
+"quel nombre vient avant 5":[9827506,8882],
+"quel nombre vient avant 6":[9836388,9143],
+"quel nombre vient avant 7":[9845531,9535],
+"quel nombre vient avant 8":[9855066,10971],
+"quel nombre vient avant 9":[9866037,8490],
+"combien y a-t-il de ballons":[9874527,7184],
+"combien y a-t-il de fraises":[9881711,8359],
+"combien y a-t-il de poissons":[9890070,7967],
+"combien y a-t-il de pommes":[9898037,8098],
+"combien y a-t-il de étoiles":[9906135,8882],
+"où est le chiffre 1":[9915017,5747],
+"où est le chiffre 2":[9920764,6400],
+"où est le chiffre 3":[9927164,7184],
+"où est le chiffre 4":[9934348,7706],
+"où est le chiffre 5":[9942054,6400],
+"où est le chiffre 6":[9948454,7445],
+"où est le chiffre 7":[9955899,7575],
+"où est le chiffre 8":[9963474,7053],
+"où est le chiffre 9":[9970527,6530],
+"appuie sur les nombres dans l'ordre, du plus petit au plus grand, de 1 à 5":[9977057,24033],
+"appuie sur les nombres dans l'ordre, du plus petit au plus grand, de 1 à 7":[10001090,23510],
+"appuie sur les nombres dans l'ordre, du plus petit au plus grand, de 10 à 16":[10024600,22857],
+"appuie sur les nombres dans l'ordre, du plus petit au plus grand, de 11 à 17":[10047457,22596],
+"appuie sur les nombres dans l'ordre, du plus petit au plus grand, de 12 à 18":[10070053,23510],
+"appuie sur les nombres dans l'ordre, du plus petit au plus grand, de 13 à 19":[10093563,23641],
+"appuie sur les nombres dans l'ordre, du plus petit au plus grand, de 14 à 20":[10117204,22596],
+"appuie sur les nombres dans l'ordre, du plus petit au plus grand, de 2 à 8":[10139800,21551],
+"appuie sur les nombres dans l'ordre, du plus petit au plus grand, de 3 à 9":[10161351,22465],
+"appuie sur les nombres dans l'ordre, du plus petit au plus grand, de 4 à 10":[10183816,23118],
+"appuie sur les nombres dans l'ordre, du plus petit au plus grand, de 5 à 11":[10206934,23379],
+"appuie sur les nombres dans l'ordre, du plus petit au plus grand, de 6 à 12":[10230313,23510],
+"appuie sur les nombres dans l'ordre, du plus petit au plus grand, de 7 à 13":[10253823,22465],
+"appuie sur les nombres dans l'ordre, du plus petit au plus grand, de 8 à 14":[10276288,25992],
+"appuie sur les nombres dans l'ordre, du plus petit au plus grand, de 9 à 15":[10302280,23510],
+"cherche le bon nombre":[10325790,8620],
+"combien chacun en a-t-il":[10334410,8882],
+"combien en a-t-elle maintenant":[10343292,8359],
+"combien en a-t-il maintenant":[10351651,7575],
+"combien lui en reste-t-il":[10359226,7314],
+"elle en donne 1":[10366540,4963],
+"elle en donne 2":[10371503,6008],
+"elle en donne 3":[10377511,5877],
+"elle en donne 4":[10383388,6792],
+"elle en donne 5":[10390180,5877],
+"elle en donne 6":[10396057,6661],
+"elle en donne 7":[10402718,5877],
+"elle en donne 8":[10408595,6139],
+"elle en donne 9":[10414734,6139],
+"elle en reçoit 1 de plus":[10420873,8751],
+"elle en reçoit 2 de plus":[10429624,9143],
+"elle en reçoit 3 de plus":[10438767,9535],
+"elle en reçoit 4 de plus":[10448302,9012],
+"elle en reçoit 5 de plus":[10457314,9535],
+"hugo a 1 ballons":[10466849,6400],
+"hugo a 1 bonbons":[10473249,7184],
+"hugo a 1 fraises":[10480433,7445],
+"hugo a 1 gâteaux":[10487878,7575],
+"hugo a 1 pommes":[10495453,8490],
+"hugo a 1 voitures":[10503943,9535],
+"hugo a 10 ballons":[10513478,6661],
+"hugo a 10 bonbons":[10520139,6661],
+"hugo a 10 fraises":[10526800,7706],
+"hugo a 10 gâteaux":[10534506,7445],
+"hugo a 10 pommes":[10541951,7053],
+"hugo a 10 voitures":[10549004,7967],
+"hugo a 2 ballons":[10556971,6661],
+"hugo a 2 bonbons":[10563632,6661],
+"hugo a 2 fraises":[10570293,8620],
+"hugo a 2 gâteaux":[10578913,7314],
+"hugo a 2 pommes":[10586227,6922],
+"hugo a 2 voitures":[10593149,8490],
+"hugo a 3 ballons":[10601639,7445],
+"hugo a 3 bonbons":[10609084,7575],
+"hugo a 3 fraises":[10616659,8359],
+"hugo a 3 gâteaux":[10625018,7575],
+"hugo a 3 pommes":[10632593,7837],
+"hugo a 3 voitures":[10640430,9012],
+"hugo a 4 ballons":[10649442,9273],
+"hugo a 4 bonbons":[10658715,8490],
+"hugo a 4 fraises":[10667205,8882],
+"hugo a 4 gâteaux":[10676087,9404],
+"hugo a 4 pommes":[10685491,8751],
+"hugo a 4 voitures":[10694242,10579],
+"hugo a 5 ballons":[10704821,7445],
+"hugo a 5 bonbons":[10712266,7184],
+"hugo a 5 fraises":[10719450,8098],
+"hugo a 5 gâteaux":[10727548,7967],
+"hugo a 5 pommes":[10735515,7575],
+"hugo a 5 voitures":[10743090,8620],
+"hugo a 6 ballons":[10751710,6661],
+"hugo a 6 bonbons":[10758371,6792],
+"hugo a 6 fraises":[10765163,8098],
+"hugo a 6 gâteaux":[10773261,7053],
+"hugo a 6 pommes":[10780314,7314],
+"hugo a 6 voitures":[10787628,7837],
+"hugo a 7 ballons":[10795465,7706],
+"hugo a 7 bonbons":[10803171,7706],
+"hugo a 7 fraises":[10810877,7445],
+"hugo a 7 gâteaux":[10818322,7706],
+"hugo a 7 pommes":[10826028,7837],
+"hugo a 7 voitures":[10833865,10188],
+"hugo a 8 ballons":[10844053,7053],
+"hugo a 8 bonbons":[10851106,7445],
+"hugo a 8 fraises":[10858551,8359],
+"hugo a 8 gâteaux":[10866910,7445],
+"hugo a 8 pommes":[10874355,7184],
+"hugo a 8 voitures":[10881539,8490],
+"hugo a 9 ballons":[10890029,7184],
+"hugo a 9 bonbons":[10897213,7837],
+"hugo a 9 fraises":[10905050,7706],
+"hugo a 9 gâteaux":[10912756,7837],
+"hugo a 9 pommes":[10920593,7445],
+"hugo a 9 voitures":[10928038,8620],
+"hugo partage 10 ballons avec un ami, en parts égales":[10936658,16979],
+"hugo partage 10 bonbons avec un ami, en parts égales":[10953637,18416],
+"hugo partage 10 fraises avec un ami, en parts égales":[10972053,18416],
+"hugo partage 10 gâteaux avec un ami, en parts égales":[10990469,19069],
+"hugo partage 10 pommes avec un ami, en parts égales":[11009538,17371],
+"hugo partage 10 voitures avec un ami, en parts égales":[11026909,17894],
+"hugo partage 4 ballons avec un ami, en parts égales":[11044803,21290],
+"hugo partage 4 bonbons avec un ami, en parts égales":[11066093,23249],
+"hugo partage 4 fraises avec un ami, en parts égales":[11089342,20114],
+"hugo partage 4 gâteaux avec un ami, en parts égales":[11109456,21290],
+"hugo partage 4 pommes avec un ami, en parts égales":[11130746,20245],
+"hugo partage 4 voitures avec un ami, en parts égales":[11150991,20506],
+"hugo partage 6 ballons avec un ami, en parts égales":[11171497,19461],
+"hugo partage 6 bonbons avec un ami, en parts égales":[11190958,19722],
+"hugo partage 6 fraises avec un ami, en parts égales":[11210680,18416],
+"hugo partage 6 gâteaux avec un ami, en parts égales":[11229096,17894],
+"hugo partage 6 pommes avec un ami, en parts égales":[11246990,18547],
+"hugo partage 6 voitures avec un ami, en parts égales":[11265537,18416],
+"hugo partage 8 ballons avec un ami, en parts égales":[11283953,18286],
+"hugo partage 8 bonbons avec un ami, en parts égales":[11302239,19330],
+"hugo partage 8 fraises avec un ami, en parts égales":[11321569,17371],
+"hugo partage 8 gâteaux avec un ami, en parts égales":[11338940,18024],
+"hugo partage 8 pommes avec un ami, en parts égales":[11356964,18677],
+"hugo partage 8 voitures avec un ami, en parts égales":[11375641,18155],
+"il en donne 1":[11393796,5094],
+"il en donne 2":[11398890,5747],
+"il en donne 3":[11404637,6661],
+"il en donne 4":[11411298,6792],
+"il en donne 5":[11418090,6139],
+"il en donne 6":[11424229,6661],
+"il en donne 7":[11430890,5747],
+"il en donne 8":[11436637,5486],
+"il en donne 9":[11442123,5616],
+"il en reçoit 1 de plus":[11447739,9796],
+"il en reçoit 2 de plus":[11457535,8882],
+"il en reçoit 3 de plus":[11466417,9665],
+"il en reçoit 4 de plus":[11476082,9926],
+"il en reçoit 5 de plus":[11486008,9012],
+"léa a 1 ballons":[11495020,6400],
+"léa a 1 bonbons":[11501420,6661],
+"léa a 1 fraises":[11508081,7314],
+"léa a 1 gâteaux":[11515395,7184],
+"léa a 1 pommes":[11522579,7575],
+"léa a 1 voitures":[11530154,9535],
+"léa a 10 ballons":[11539689,7053],
+"léa a 10 bonbons":[11546742,7575],
+"léa a 10 fraises":[11554317,7706],
+"léa a 10 gâteaux":[11562023,6792],
+"léa a 10 pommes":[11568815,7053],
+"léa a 10 voitures":[11575868,7967],
+"léa a 2 ballons":[11583835,7445],
+"léa a 2 bonbons":[11591280,7706],
+"léa a 2 fraises":[11598986,8620],
+"léa a 2 gâteaux":[11607606,7575],
+"léa a 2 pommes":[11615181,7184],
+"léa a 2 voitures":[11622365,7967],
+"léa a 3 ballons":[11630332,6922],
+"léa a 3 bonbons":[11637254,7445],
+"léa a 3 fraises":[11644699,8228],
+"léa a 3 gâteaux":[11652927,7445],
+"léa a 3 pommes":[11660372,7314],
+"léa a 3 voitures":[11667686,8490],
+"léa a 4 ballons":[11676176,7706],
+"léa a 4 bonbons":[11683882,8098],
+"léa a 4 fraises":[11691980,8359],
+"léa a 4 gâteaux":[11700339,7706],
+"léa a 4 pommes":[11708045,7837],
+"léa a 4 voitures":[11715882,8620],
+"léa a 5 ballons":[11724502,7314],
+"léa a 5 bonbons":[11731816,7575],
+"léa a 5 fraises":[11739391,8098],
+"léa a 5 gâteaux":[11747489,7706],
+"léa a 5 pommes":[11755195,7184],
+"léa a 5 voitures":[11762379,8228],
+"léa a 6 ballons":[11770607,6922],
+"léa a 6 bonbons":[11777529,7575],
+"léa a 6 fraises":[11785104,7445],
+"léa a 6 gâteaux":[11792549,7184],
+"léa a 6 pommes":[11799733,7053],
+"léa a 6 voitures":[11806786,7706],
+"léa a 7 ballons":[11814492,7184],
+"léa a 7 bonbons":[11821676,7837],
+"léa a 7 fraises":[11829513,7575],
+"léa a 7 gâteaux":[11837088,7706],
+"léa a 7 pommes":[11844794,7445],
+"léa a 7 voitures":[11852239,9535],
+"léa a 8 ballons":[11861774,6661],
+"léa a 8 bonbons":[11868435,7575],
+"léa a 8 fraises":[11876010,7837],
+"léa a 8 gâteaux":[11883847,7314],
+"léa a 8 pommes":[11891161,7575],
+"léa a 8 voitures":[11898736,7967],
+"léa a 9 ballons":[11906703,7445],
+"léa a 9 bonbons":[11914148,7706],
+"léa a 9 fraises":[11921854,7967],
+"léa a 9 gâteaux":[11929821,7445],
+"léa a 9 pommes":[11937266,7967],
+"léa a 9 voitures":[11945233,8098],
+"léa partage 10 ballons avec un ami, en parts égales":[11953331,16849],
+"léa partage 10 bonbons avec un ami, en parts égales":[11970180,19461],
+"léa partage 10 fraises avec un ami, en parts égales":[11989641,18024],
+"léa partage 10 gâteaux avec un ami, en parts égales":[12007665,17371],
+"léa partage 10 pommes avec un ami, en parts égales":[12025036,18808],
+"léa partage 10 voitures avec un ami, en parts égales":[12043844,17763],
+"léa partage 4 ballons avec un ami, en parts égales":[12061607,18677],
+"léa partage 4 bonbons avec un ami, en parts égales":[12080284,20637],
+"léa partage 4 fraises avec un ami, en parts égales":[12100921,18416],
+"léa partage 4 gâteaux avec un ami, en parts égales":[12119337,19200],
+"léa partage 4 pommes avec un ami, en parts égales":[12138537,18547],
+"léa partage 4 voitures avec un ami, en parts égales":[12157084,18939],
+"léa partage 6 ballons avec un ami, en parts égales":[12176023,19592],
+"léa partage 6 bonbons avec un ami, en parts égales":[12195615,20767],
+"léa partage 6 fraises avec un ami, en parts égales":[12216382,17894],
+"léa partage 6 gâteaux avec un ami, en parts égales":[12234276,17371],
+"léa partage 6 pommes avec un ami, en parts égales":[12251647,19461],
+"léa partage 6 voitures avec un ami, en parts égales":[12271108,18286],
+"léa partage 8 ballons avec un ami, en parts égales":[12289394,19722],
+"léa partage 8 bonbons avec un ami, en parts égales":[12309116,18677],
+"léa partage 8 fraises avec un ami, en parts égales":[12327793,20114],
+"léa partage 8 gâteaux avec un ami, en parts égales":[12347907,18286],
+"léa partage 8 pommes avec un ami, en parts égales":[12366193,17894],
+"léa partage 8 voitures avec un ami, en parts égales":[12384087,19592],
+"mia a 1 ballons":[12403679,7575],
+"mia a 1 bonbons":[12411254,7575],
+"mia a 1 fraises":[12418829,7706],
+"mia a 1 gâteaux":[12426535,7445],
+"mia a 1 pommes":[12433980,7314],
+"mia a 1 voitures":[12441294,8098],
+"mia a 10 ballons":[12449392,6661],
+"mia a 10 bonbons":[12456053,7184],
+"mia a 10 fraises":[12463237,7314],
+"mia a 10 gâteaux":[12470551,6530],
+"mia a 10 pommes":[12477081,7053],
+"mia a 10 voitures":[12484134,7575],
+"mia a 2 ballons":[12491709,7184],
+"mia a 2 bonbons":[12498893,7314],
+"mia a 2 fraises":[12506207,7837],
+"mia a 2 gâteaux":[12514044,6792],
+"mia a 2 pommes":[12520836,7575],
+"mia a 2 voitures":[12528411,7837],
+"mia a 3 ballons":[12536248,6792],
+"mia a 3 bonbons":[12543040,7053],
+"mia a 3 fraises":[12550093,7706],
+"mia a 3 gâteaux":[12557799,7314],
+"mia a 3 pommes":[12565113,7314],
+"mia a 3 voitures":[12572427,7837],
+"mia a 4 ballons":[12580264,7706],
+"mia a 4 bonbons":[12587970,7967],
+"mia a 4 fraises":[12595937,8228],
+"mia a 4 gâteaux":[12604165,7184],
+"mia a 4 pommes":[12611349,7314],
+"mia a 4 voitures":[12618663,8620],
+"mia a 5 ballons":[12627283,6661],
+"mia a 5 bonbons":[12633944,6922],
+"mia a 5 fraises":[12640866,8098],
+"mia a 5 gâteaux":[12648964,7706],
+"mia a 5 pommes":[12656670,7445],
+"mia a 5 voitures":[12664115,8098],
+"mia a 6 ballons":[12672213,6922],
+"mia a 6 bonbons":[12679135,7184],
+"mia a 6 fraises":[12686319,7314],
+"mia a 6 gâteaux":[12693633,6792],
+"mia a 6 pommes":[12700425,7053],
+"mia a 6 voitures":[12707478,7445],
+"mia a 7 ballons":[12714923,7445],
+"mia a 7 bonbons":[12722368,7837],
+"mia a 7 fraises":[12730205,7184],
+"mia a 7 gâteaux":[12737389,7706],
+"mia a 7 pommes":[12745095,6922],
+"mia a 7 voitures":[12752017,9535],
+"mia a 8 ballons":[12761552,6922],
+"mia a 8 bonbons":[12768474,7184],
+"mia a 8 fraises":[12775658,7837],
+"mia a 8 gâteaux":[12783495,7053],
+"mia a 8 pommes":[12790548,7575],
+"mia a 8 voitures":[12798123,7706],
+"mia a 9 ballons":[12805829,6792],
+"mia a 9 bonbons":[12812621,6922],
+"mia a 9 fraises":[12819543,7445],
+"mia a 9 gâteaux":[12826988,7575],
+"mia a 9 pommes":[12834563,7445],
+"mia a 9 voitures":[12842008,7967],
+"mia partage 10 ballons avec un ami, en parts égales":[12849975,17241],
+"mia partage 10 bonbons avec un ami, en parts égales":[12867216,17502],
+"mia partage 10 fraises avec un ami, en parts égales":[12884718,18024],
+"mia partage 10 gâteaux avec un ami, en parts égales":[12902742,18677],
+"mia partage 10 pommes avec un ami, en parts égales":[12921419,17241],
+"mia partage 10 voitures avec un ami, en parts égales":[12938660,17241],
+"mia partage 4 ballons avec un ami, en parts égales":[12955901,18024],
+"mia partage 4 bonbons avec un ami, en parts égales":[12973925,19330],
+"mia partage 4 fraises avec un ami, en parts égales":[12993255,19200],
+"mia partage 4 gâteaux avec un ami, en parts égales":[13012455,18677],
+"mia partage 4 pommes avec un ami, en parts égales":[13031132,18677],
+"mia partage 4 voitures avec un ami, en parts égales":[13049809,18155],
+"mia partage 6 ballons avec un ami, en parts égales":[13067964,17502],
+"mia partage 6 bonbons avec un ami, en parts égales":[13085466,17763],
+"mia partage 6 fraises avec un ami, en parts égales":[13103229,17110],
+"mia partage 6 gâteaux avec un ami, en parts égales":[13120339,18677],
+"mia partage 6 pommes avec un ami, en parts égales":[13139016,18416],
+"mia partage 6 voitures avec un ami, en parts égales":[13157432,17633],
+"mia partage 8 ballons avec un ami, en parts égales":[13175065,18155],
+"mia partage 8 bonbons avec un ami, en parts égales":[13193220,18547],
+"mia partage 8 fraises avec un ami, en parts égales":[13211767,18677],
+"mia partage 8 gâteaux avec un ami, en parts égales":[13230444,18155],
+"mia partage 8 pommes avec un ami, en parts égales":[13248599,18286],
+"mia partage 8 voitures avec un ami, en parts égales":[13266885,20114],
+"nina a 1 ballons":[13286999,7967],
+"nina a 1 bonbons":[13294966,7967],
+"nina a 1 fraises":[13302933,7967],
+"nina a 1 gâteaux":[13310900,7445],
+"nina a 1 pommes":[13318345,7967],
+"nina a 1 voitures":[13326312,9273],
+"nina a 10 ballons":[13335585,7314],
+"nina a 10 bonbons":[13342899,7053],
+"nina a 10 fraises":[13349952,8359],
+"nina a 10 gâteaux":[13358311,7575],
+"nina a 10 pommes":[13365886,6922],
+"nina a 10 voitures":[13372808,8620],
+"nina a 2 ballons":[13381428,7445],
+"nina a 2 bonbons":[13388873,7837],
+"nina a 2 fraises":[13396710,8359],
+"nina a 2 gâteaux":[13405069,7575],
+"nina a 2 pommes":[13412644,7445],
+"nina a 2 voitures":[13420089,9143],
+"nina a 3 ballons":[13429232,7314],
+"nina a 3 bonbons":[13436546,8228],
+"nina a 3 fraises":[13444774,8359],
+"nina a 3 gâteaux":[13453133,7837],
+"nina a 3 pommes":[13460970,7967],
+"nina a 3 voitures":[13468937,9012],
+"nina a 4 ballons":[13477949,7575],
+"nina a 4 bonbons":[13485524,8620],
+"nina a 4 fraises":[13494144,8620],
+"nina a 4 gâteaux":[13502764,7967],
+"nina a 4 pommes":[13510731,7967],
+"nina a 4 voitures":[13518698,9273],
+"nina a 5 ballons":[13527971,7837],
+"nina a 5 bonbons":[13535808,7967],
+"nina a 5 fraises":[13543775,8620],
+"nina a 5 gâteaux":[13552395,8228],
+"nina a 5 pommes":[13560623,7967],
+"nina a 5 voitures":[13568590,8490],
+"nina a 6 ballons":[13577080,7575],
+"nina a 6 bonbons":[13584655,8098],
+"nina a 6 fraises":[13592753,8098],
+"nina a 6 gâteaux":[13600851,7445],
+"nina a 6 pommes":[13608296,7314],
+"nina a 6 voitures":[13615610,8490],
+"nina a 7 ballons":[13624100,7967],
+"nina a 7 bonbons":[13632067,8228],
+"nina a 7 fraises":[13640295,7837],
+"nina a 7 gâteaux":[13648132,7837],
+"nina a 7 pommes":[13655969,7445],
+"nina a 7 voitures":[13663414,8228],
+"nina a 8 ballons":[13671642,6922],
+"nina a 8 bonbons":[13678564,8098],
+"nina a 8 fraises":[13686662,8490],
+"nina a 8 gâteaux":[13695152,7445],
+"nina a 8 pommes":[13702597,7445],
+"nina a 8 voitures":[13710042,8490],
+"nina a 9 ballons":[13718532,7575],
+"nina a 9 bonbons":[13726107,7837],
+"nina a 9 fraises":[13733944,7967],
+"nina a 9 gâteaux":[13741911,7706],
+"nina a 9 pommes":[13749617,7837],
+"nina a 9 voitures":[13757454,8490],
+"nina partage 10 ballons avec un ami, en parts égales":[13765944,17633],
+"nina partage 10 bonbons avec un ami, en parts égales":[13783577,18547],
+"nina partage 10 fraises avec un ami, en parts égales":[13802124,16588],
+"nina partage 10 gâteaux avec un ami, en parts égales":[13818712,17894],
+"nina partage 10 pommes avec un ami, en parts égales":[13836606,18286],
+"nina partage 10 voitures avec un ami, en parts égales":[13854892,18024],
+"nina partage 4 ballons avec un ami, en parts égales":[13872916,18939],
+"nina partage 4 bonbons avec un ami, en parts égales":[13891855,20637],
+"nina partage 4 fraises avec un ami, en parts égales":[13912492,17894],
+"nina partage 4 gâteaux avec un ami, en parts égales":[13930386,18939],
+"nina partage 4 pommes avec un ami, en parts égales":[13949325,18677],
+"nina partage 4 voitures avec un ami, en parts égales":[13968002,18155],
+"nina partage 6 ballons avec un ami, en parts égales":[13986157,17763],
+"nina partage 6 bonbons avec un ami, en parts égales":[14003920,18416],
+"nina partage 6 fraises avec un ami, en parts égales":[14022336,17633],
+"nina partage 6 gâteaux avec un ami, en parts égales":[14039969,18547],
+"nina partage 6 pommes avec un ami, en parts égales":[14058516,17763],
+"nina partage 6 voitures avec un ami, en parts égales":[14076279,18939],
+"nina partage 8 ballons avec un ami, en parts égales":[14095218,17241],
+"nina partage 8 bonbons avec un ami, en parts égales":[14112459,19330],
+"nina partage 8 fraises avec un ami, en parts égales":[14131789,18155],
+"nina partage 8 gâteaux avec un ami, en parts égales":[14149944,17241],
+"nina partage 8 pommes avec un ami, en parts égales":[14167185,18416],
+"nina partage 8 voitures avec un ami, en parts égales":[14185601,17894],
+"théo a 1 ballons":[14203495,6008],
+"théo a 1 bonbons":[14209503,6008],
+"théo a 1 fraises":[14215511,7445],
+"théo a 1 gâteaux":[14222956,6269],
+"théo a 1 pommes":[14229225,7706],
+"théo a 1 voitures":[14236931,7967],
+"théo a 10 ballons":[14244898,6139],
+"théo a 10 bonbons":[14251037,6400],
+"théo a 10 fraises":[14257437,7314],
+"théo a 10 gâteaux":[14264751,6269],
+"théo a 10 pommes":[14271020,6269],
+"théo a 10 voitures":[14277289,7314],
+"théo a 2 ballons":[14284603,6530],
+"théo a 2 bonbons":[14291133,7053],
+"théo a 2 fraises":[14298186,7314],
+"théo a 2 gâteaux":[14305500,6661],
+"théo a 2 pommes":[14312161,6530],
+"théo a 2 voitures":[14318691,7706],
+"théo a 3 ballons":[14326397,6922],
+"théo a 3 bonbons":[14333319,7053],
+"théo a 3 fraises":[14340372,7445],
+"théo a 3 gâteaux":[14347817,6530],
+"théo a 3 pommes":[14354347,7184],
+"théo a 3 voitures":[14361531,7575],
+"théo a 4 ballons":[14369106,7575],
+"théo a 4 bonbons":[14376681,7967],
+"théo a 4 fraises":[14384648,7575],
+"théo a 4 gâteaux":[14392223,6922],
+"théo a 4 pommes":[14399145,7445],
+"théo a 4 voitures":[14406590,7967],
+"théo a 5 ballons":[14414557,6530],
+"théo a 5 bonbons":[14421087,6269],
+"théo a 5 fraises":[14427356,7837],
+"théo a 5 gâteaux":[14435193,6792],
+"théo a 5 pommes":[14441985,6922],
+"théo a 5 voitures":[14448907,7706],
+"théo a 6 ballons":[14456613,6530],
+"théo a 6 bonbons":[14463143,6792],
+"théo a 6 fraises":[14469935,7314],
+"théo a 6 gâteaux":[14477249,6400],
+"théo a 6 pommes":[14483649,6530],
+"théo a 6 voitures":[14490179,7706],
+"théo a 7 ballons":[14497885,6661],
+"théo a 7 bonbons":[14504546,6922],
+"théo a 7 fraises":[14511468,7314],
+"théo a 7 gâteaux":[14518782,7053],
+"théo a 7 pommes":[14525835,6792],
+"théo a 7 voitures":[14532627,7706],
+"théo a 8 ballons":[14540333,6269],
+"théo a 8 bonbons":[14546602,6661],
+"théo a 8 fraises":[14553263,7445],
+"théo a 8 gâteaux":[14560708,6269],
+"théo a 8 pommes":[14566977,6922],
+"théo a 8 voitures":[14573899,7706],
+"théo a 9 ballons":[14581605,6530],
+"théo a 9 bonbons":[14588135,7314],
+"théo a 9 fraises":[14595449,7053],
+"théo a 9 gâteaux":[14602502,6792],
+"théo a 9 pommes":[14609294,6792],
+"théo a 9 voitures":[14616086,7445],
+"théo partage 10 ballons avec un ami, en parts égales":[14623531,16457],
+"théo partage 10 bonbons avec un ami, en parts égales":[14639988,17371],
+"théo partage 10 fraises avec un ami, en parts égales":[14657359,17763],
+"théo partage 10 gâteaux avec un ami, en parts égales":[14675122,16979],
+"théo partage 10 pommes avec un ami, en parts égales":[14692101,16849],
+"théo partage 10 voitures avec un ami, en parts égales":[14708950,17763],
+"théo partage 4 ballons avec un ami, en parts égales":[14726713,19853],
+"théo partage 4 bonbons avec un ami, en parts égales":[14746566,21028],
+"théo partage 4 fraises avec un ami, en parts égales":[14767594,17763],
+"théo partage 4 gâteaux avec un ami, en parts égales":[14785357,18155],
+"théo partage 4 pommes avec un ami, en parts égales":[14803512,18547],
+"théo partage 4 voitures avec un ami, en parts égales":[14822059,18939],
+"théo partage 6 ballons avec un ami, en parts égales":[14840998,18547],
+"théo partage 6 bonbons avec un ami, en parts égales":[14859545,18155],
+"théo partage 6 fraises avec un ami, en parts égales":[14877700,16849],
+"théo partage 6 gâteaux avec un ami, en parts égales":[14894549,17110],
+"théo partage 6 pommes avec un ami, en parts égales":[14911659,18416],
+"théo partage 6 voitures avec un ami, en parts égales":[14930075,18286],
+"théo partage 8 ballons avec un ami, en parts égales":[14948361,17241],
+"théo partage 8 bonbons avec un ami, en parts égales":[14965602,18939],
+"théo partage 8 fraises avec un ami, en parts égales":[14984541,16979],
+"théo partage 8 gâteaux avec un ami, en parts égales":[15001520,16457],
+"théo partage 8 pommes avec un ami, en parts égales":[15017977,16457],
+"théo partage 8 voitures avec un ami, en parts égales":[15034434,16979],
+"tom a 1 ballons":[15051413,5616],
+"tom a 1 bonbons":[15057029,5877],
+"tom a 1 fraises":[15062906,7184],
+"tom a 1 gâteaux":[15070090,6139],
+"tom a 1 pommes":[15076229,6792],
+"tom a 1 voitures":[15083021,7967],
+"tom a 10 ballons":[15090988,5616],
+"tom a 10 bonbons":[15096604,6400],
+"tom a 10 fraises":[15103004,6792],
+"tom a 10 gâteaux":[15109796,5747],
+"tom a 10 pommes":[15115543,6008],
+"tom a 10 voitures":[15121551,6530],
+"tom a 2 ballons":[15128081,6400],
+"tom a 2 bonbons":[15134481,6792],
+"tom a 2 fraises":[15141273,6792],
+"tom a 2 gâteaux":[15148065,6269],
+"tom a 2 pommes":[15154334,6400],
+"tom a 2 voitures":[15160734,6792],
+"tom a 3 ballons":[15167526,6792],
+"tom a 3 bonbons":[15174318,7053],
+"tom a 3 fraises":[15181371,7314],
+"tom a 3 gâteaux":[15188685,6530],
+"tom a 3 pommes":[15195215,7184],
+"tom a 3 voitures":[15202399,7837],
+"tom a 4 ballons":[15210236,6922],
+"tom a 4 bonbons":[15217158,7706],
+"tom a 4 fraises":[15224864,8098],
+"tom a 4 gâteaux":[15232962,7053],
+"tom a 4 pommes":[15240015,7314],
+"tom a 4 voitures":[15247329,7706],
+"tom a 5 ballons":[15255035,6269],
+"tom a 5 bonbons":[15261304,6269],
+"tom a 5 fraises":[15267573,7445],
+"tom a 5 gâteaux":[15275018,6922],
+"tom a 5 pommes":[15281940,7445],
+"tom a 5 voitures":[15289385,7445],
+"tom a 6 ballons":[15296830,6008],
+"tom a 6 bonbons":[15302838,6530],
+"tom a 6 fraises":[15309368,6922],
+"tom a 6 gâteaux":[15316290,6139],
+"tom a 6 pommes":[15322429,6400],
+"tom a 6 voitures":[15328829,7184],
+"tom a 7 ballons":[15336013,6269],
+"tom a 7 bonbons":[15342282,6661],
+"tom a 7 fraises":[15348943,7184],
+"tom a 7 gâteaux":[15356127,6661],
+"tom a 7 pommes":[15362788,6661],
+"tom a 7 voitures":[15369449,6922],
+"tom a 8 ballons":[15376371,6139],
+"tom a 8 bonbons":[15382510,6530],
+"tom a 8 fraises":[15389040,6922],
+"tom a 8 gâteaux":[15395962,6139],
+"tom a 8 pommes":[15402101,6792],
+"tom a 8 voitures":[15408893,6792],
+"tom a 9 ballons":[15415685,6008],
+"tom a 9 bonbons":[15421693,6792],
+"tom a 9 fraises":[15428485,6922],
+"tom a 9 gâteaux":[15435407,6792],
+"tom a 9 pommes":[15442199,6400],
+"tom a 9 voitures":[15448599,7184],
+"tom partage 10 ballons avec un ami, en parts égales":[15455783,17110],
+"tom partage 10 bonbons avec un ami, en parts égales":[15472893,18416],
+"tom partage 10 fraises avec un ami, en parts égales":[15491309,19984],
+"tom partage 10 gâteaux avec un ami, en parts égales":[15511293,16849],
+"tom partage 10 pommes avec un ami, en parts égales":[15528142,17110],
+"tom partage 10 voitures avec un ami, en parts égales":[15545252,17894],
+"tom partage 4 ballons avec un ami, en parts égales":[15563146,20506],
+"tom partage 4 bonbons avec un ami, en parts égales":[15583652,21159],
+"tom partage 4 fraises avec un ami, en parts égales":[15604811,18808],
+"tom partage 4 gâteaux avec un ami, en parts égales":[15623619,18808],
+"tom partage 4 pommes avec un ami, en parts égales":[15642427,18939],
+"tom partage 4 voitures avec un ami, en parts égales":[15661366,18677],
+"tom partage 6 ballons avec un ami, en parts égales":[15680043,18677],
+"tom partage 6 bonbons avec un ami, en parts égales":[15698720,18939],
+"tom partage 6 fraises avec un ami, en parts égales":[15717659,18286],
+"tom partage 6 gâteaux avec un ami, en parts égales":[15735945,18286],
+"tom partage 6 pommes avec un ami, en parts égales":[15754231,17371],
+"tom partage 6 voitures avec un ami, en parts égales":[15771602,17763],
+"tom partage 8 ballons avec un ami, en parts égales":[15789365,19200],
+"tom partage 8 bonbons avec un ami, en parts égales":[15808565,19461],
+"tom partage 8 fraises avec un ami, en parts égales":[15828026,17894],
+"tom partage 8 gâteaux avec un ami, en parts égales":[15845920,18024],
+"tom partage 8 pommes avec un ami, en parts égales":[15863944,17763],
+"tom partage 8 voitures avec un ami, en parts égales":[15881707,18024],
+"quel mot rime avec avion":[15899731,7967],
+"quel mot rime avec ballon":[15907698,7706],
+"quel mot rime avec bateau":[15915404,8228],
+"quel mot rime avec bijou":[15923632,8098],
+"quel mot rime avec boule":[15931730,8228],
+"quel mot rime avec bouton":[15939958,8620],
+"quel mot rime avec cadeau":[15948578,8620],
+"quel mot rime avec caillou":[15957198,8098],
+"quel mot rime avec camion":[15965296,8751],
+"quel mot rime avec chapeau":[15974047,8490],
+"quel mot rime avec chou":[15982537,7575],
+"quel mot rime avec château":[15990112,8098],
+"quel mot rime avec citron":[15998210,8490],
+"quel mot rime avec cœur":[16006700,9012],
+"quel mot rime avec dauphin":[16015712,8359],
+"quel mot rime avec drapeau":[16024071,8359],
+"quel mot rime avec fleur":[16032430,8620],
+"quel mot rime avec fourmi":[16041050,7967],
+"quel mot rime avec gâteau":[16049017,8098],
+"quel mot rime avec hibou":[16057115,7575],
+"quel mot rime avec lapin":[16064690,8490],
+"quel mot rime avec lit":[16073180,7184],
+"quel mot rime avec main":[16080364,7053],
+"quel mot rime avec maison":[16087417,8228],
+"quel mot rime avec mouton":[16095645,8490],
+"quel mot rime avec nid":[16104135,7314],
+"quel mot rime avec oiseau":[16111449,7837],
+"quel mot rime avec pain":[16119286,7184],
+"quel mot rime avec poisson":[16126470,8359],
+"quel mot rime avec poule":[16134829,8490],
+"quel mot rime avec raisin":[16143319,8098],
+"quel mot rime avec riz":[16151417,7184],
+"quel mot rime avec souris":[16158601,7445],
+"quel mot rime avec tracteur":[16166046,9796],
+"quel mot rime avec train":[16175842,7706],
+"écoute bien la fin du mot":[16183548,8490],
+"trouve quelque chose qui commence par la lettre a":[16192038,11624],
+"trouve quelque chose qui commence par la lettre b":[16203662,13714],
+"trouve quelque chose qui commence par la lettre c":[16217376,13453],
+"trouve quelque chose qui commence par la lettre e":[16230829,13192],
+"trouve quelque chose qui commence par la lettre f":[16244021,12669],
+"trouve quelque chose qui commence par la lettre g":[16256690,13975],
+"trouve quelque chose qui commence par la lettre h":[16270665,13584],
+"trouve quelque chose qui commence par la lettre l":[16284249,13453],
+"trouve quelque chose qui commence par la lettre m":[16297702,13845],
+"trouve quelque chose qui commence par la lettre o":[16311547,11886],
+"trouve quelque chose qui commence par la lettre p":[16323433,13975],
+"trouve quelque chose qui commence par la lettre r":[16337408,12147],
+"trouve quelque chose qui commence par la lettre s":[16349555,13845],
+"trouve quelque chose qui commence par la lettre t":[16363400,12930],
+"trouve quelque chose qui commence par la lettre v":[16376330,13322],
+"d'abord l'œuf, puis le poussin, et enfin la poule":[16389652,17502],
+"d'abord la graine, puis la pousse, et enfin la belle fleur":[16407154,21028],
+"et la nuit, la lune arrive":[16428182,11102],
+"il neige, on fait un bonhomme de neige, le soleil brille, et le bonhomme fond":[16439284,26775],
+"je me lève, je me lave les dents, je mange mon petit-déjeuner, et je pars à l'école":[16466059,26122],
+"le matin, le soleil se lève":[16492181,11624],
+"le nuage arrive, la pluie tombe, et l'arc-en-ciel apparaît":[16503805,20767],
+"le soir, il se couche":[16524572,10318],
+"on mélange la pâte, on la fait cuire, et on mange le gâteau":[16534890,20245],
+"remets les images dans l'ordre, du début à la fin":[16555135,15282],
+"à midi, il brille":[16570417,9665],
+"écoute l'histoire":[16580082,7184],
+"combien de syllabes dans le mot ananas":[16587266,10710],
+"combien de syllabes dans le mot ballon":[16597976,9404],
+"combien de syllabes dans le mot bateau":[16607380,9796],
+"combien de syllabes dans le mot canard":[16617176,10579],
+"combien de syllabes dans le mot chapeau":[16627755,10318],
+"combien de syllabes dans le mot chat":[16638073,9012],
+"combien de syllabes dans le mot cheval":[16647085,11363],
+"combien de syllabes dans le mot chocolat":[16658448,10188],
+"combien de syllabes dans le mot dinosaure":[16668636,11494],
+"combien de syllabes dans le mot fleur":[16680130,9796],
+"combien de syllabes dans le mot gâteau":[16689926,10188],
+"combien de syllabes dans le mot hérisson":[16700114,11624],
+"combien de syllabes dans le mot kangourou":[16711738,10971],
+"combien de syllabes dans le mot lapin":[16722709,9926],
+"combien de syllabes dans le mot lit":[16732635,8882],
+"combien de syllabes dans le mot loup":[16741517,8751],
+"combien de syllabes dans le mot main":[16750268,9404],
+"combien de syllabes dans le mot maison":[16759672,12147],
+"combien de syllabes dans le mot mer":[16771819,9535],
+"combien de syllabes dans le mot nez":[16781354,9012],
+"combien de syllabes dans le mot ours":[16790366,11233],
+"combien de syllabes dans le mot pain":[16801599,9143],
+"combien de syllabes dans le mot papa":[16810742,9665],
+"combien de syllabes dans le mot papillon":[16820407,10188],
+"combien de syllabes dans le mot parapluie":[16830595,10710],
+"combien de syllabes dans le mot poisson":[16841305,10318],
+"combien de syllabes dans le mot sac":[16851623,10710],
+"combien de syllabes dans le mot soleil":[16862333,10318],
+"combien de syllabes dans le mot éléphant":[16872651,10188],
+"tape-les dans tes mains":[16882839,6139],
+"quel mot commence par ba":[16888978,8228],
+"quel mot commence par ca":[16897206,7967],
+"quel mot commence par ci":[16905173,8620],
+"quel mot commence par fu":[16913793,7706],
+"quel mot commence par ga":[16921499,7967],
+"quel mot commence par lu":[16929466,8359],
+"quel mot commence par mo":[16937825,7575],
+"quel mot commence par pa":[16945400,8490],
+"quel mot commence par pi":[16953890,8620],
+"quel mot commence par pou":[16962510,7967],
+"quel mot commence par ro":[16970477,7706],
+"quel mot commence par sa":[16978183,8359],
+"quel mot commence par sou":[16986542,7575],
+"quel mot commence par to":[16994117,7837],
+"quel mot commence par vé":[17001954,8359],
+"regarde bien les images":[17010313,9796],
+"aujourd'hui, c'est dimanche":[17020109,10579],
+"aujourd'hui, c'est jeudi":[17030688,8751],
+"aujourd'hui, c'est lundi":[17039439,9143],
+"aujourd'hui, c'est mardi":[17048582,9012],
+"aujourd'hui, c'est mercredi":[17057594,10971],
+"aujourd'hui, c'est samedi":[17068565,9404],
+"aujourd'hui, c'est vendredi":[17077969,9665],
+"quel jour sera-t-on demain":[17087634,8228],
+"quel jour vient après dimanche":[17095862,9535],
+"quel jour vient après jeudi":[17105397,8098],
+"quel jour vient après lundi":[17113495,8098],
+"quel jour vient après mardi":[17121593,8751],
+"quel jour vient après mercredi":[17130344,9273],
+"quel jour vient après samedi":[17139617,8359],
+"quel jour vient après vendredi":[17147976,8620],
+"quel jour vient avant dimanche":[17156596,9796],
+"quel jour vient avant jeudi":[17166392,7837],
+"quel jour vient avant lundi":[17174229,7967],
+"quel jour vient avant mardi":[17182196,8228],
+"quel jour vient avant mercredi":[17190424,9535],
+"quel jour vient avant samedi":[17199959,8882],
+"quel jour vient avant vendredi":[17208841,8751],
+"quel jour était-on hier":[17217592,7967],
+"quel mois vient après août":[17225559,7837],
+"quel mois vient après avril":[17233396,8228],
+"quel mois vient après décembre":[17241624,9535],
+"quel mois vient après février":[17251159,8620],
+"quel mois vient après janvier":[17259779,7837],
+"quel mois vient après juillet":[17267616,7837],
+"quel mois vient après juin":[17275453,7575],
+"quel mois vient après mai":[17283028,7314],
+"quel mois vient après mars":[17290342,8098],
+"quel mois vient après novembre":[17298440,9143],
+"quel mois vient après octobre":[17307583,9535],
+"quel mois vient après septembre":[17317118,9665],
+"quel mois vient avant août":[17326783,7053],
+"quel mois vient avant avril":[17333836,8098],
+"quel mois vient avant décembre":[17341934,9535],
+"quel mois vient avant février":[17351469,8228],
+"quel mois vient avant janvier":[17359697,7967],
+"quel mois vient avant juillet":[17367664,7706],
+"quel mois vient avant juin":[17375370,7445],
+"quel mois vient avant mai":[17382815,7184],
+"quel mois vient avant mars":[17389999,8359],
+"quel mois vient avant novembre":[17398358,8882],
+"quel mois vient avant octobre":[17407240,8882],
+"quel mois vient avant septembre":[17416122,9535],
+"essaie de rester sur la forme":[17425657,10449],
+"trace la lettre a":[17436106,6139],
+"trace le chiffre 0":[17442245,7706],
+"trace le chiffre 1":[17449951,6269],
+"trace le chiffre 2":[17456220,6922],
+"trace le chiffre 3":[17463142,7184],
+"trace le chiffre 4":[17470326,7837],
+"trace le chiffre 5":[17478163,7837],
+"trace le chiffre 6":[17486000,8359],
+"trace le chiffre 7":[17494359,7706],
+"trace le chiffre 8":[17502065,7184],
+"trace le chiffre 9":[17509249,7184],
+"arbre":[17516433,5094],
+"arbres":[17521527,4833],
+"avion":[17526360,4049],
+"avions":[17530409,4049],
+"ballon":[17534458,3657],
+"ballons":[17538115,4049],
+"banane":[17542164,4571],
+"bananes":[17546735,4310],
+"bateau":[17551045,4702],
+"bateaux":[17555747,4571],
+"cadeau":[17560318,4179],
+"cadeaux":[17564497,4179],
+"camion":[17568676,4179],
+"camions":[17572855,4049],
+"chat":[17576904,4310],
+"chats":[17581214,3918],
+"chien":[17585132,4179],
+"chiens":[17589311,3918],
+"cloche":[17593229,4833],
+"cloches":[17598062,4702],
+"clé":[17602764,3396],
+"clés":[17606160,3788],
+"est-ce un, une ou des":[17609948,8490],
+"fleur":[17618438,4833],
+"fleurs":[17623271,4049],
+"fraise":[17627320,4310],
+"fraises":[17631630,4571],
+"girafe":[17636201,4310],
+"girafes":[17640511,4702],
+"glace":[17645213,5094],
+"glaces":[17650307,4571],
+"gâteau":[17654878,4441],
+"gâteaux":[17659319,4571],
+"lapin":[17663890,4310],
+"lapins":[17668200,4441],
+"livre":[17672641,4833],
+"livres":[17677474,4571],
+"maison":[17682045,4441],
+"maisons":[17686486,4310],
+"pomme":[17690796,3918],
+"pommes":[17694714,3788],
+"regarde l'image":[17698502,7967],
+"tortue":[17706469,4049],
+"tortues":[17710518,4179],
+"voiture":[17714697,5747],
+"voitures":[17720444,5747],
+"vélo":[17726191,4571],
+"vélos":[17730762,4571],
+"éléphant":[17735333,4571],
+"éléphants":[17739904,4441],
+"étoile":[17744345,5224],
+"étoiles":[17749569,5224],
+"est-elle majuscule, une grande lettre, ou minuscule, une petite lettre":[17754793,27298],
+"la lettre a est-elle une voyelle ou une consonne":[17782091,12930],
+"la lettre b est-elle une voyelle ou une consonne":[17795021,15020],
+"la lettre c est-elle une voyelle ou une consonne":[17810041,13584],
+"la lettre d est-elle une voyelle ou une consonne":[17823625,13322],
+"la lettre e est-elle une voyelle ou une consonne":[17836947,14237],
+"la lettre f est-elle une voyelle ou une consonne":[17851184,13061],
+"la lettre g est-elle une voyelle ou une consonne":[17864245,14106],
+"la lettre h est-elle une voyelle ou une consonne":[17878351,14759],
+"la lettre i est-elle une voyelle ou une consonne":[17893110,13192],
+"la lettre j est-elle une voyelle ou une consonne":[17906302,17241],
+"la lettre l est-elle une voyelle ou une consonne":[17923543,12539],
+"la lettre m est-elle une voyelle ou une consonne":[17936082,14367],
+"la lettre n est-elle une voyelle ou une consonne":[17950449,12800],
+"la lettre o est-elle une voyelle ou une consonne":[17963249,14628],
+"la lettre p est-elle une voyelle ou une consonne":[17977877,13061],
+"la lettre r est-elle une voyelle ou une consonne":[17990938,12930],
+"la lettre s est-elle une voyelle ou une consonne":[18003868,13975],
+"la lettre t est-elle une voyelle ou une consonne":[18017843,13845],
+"la lettre u est-elle une voyelle ou une consonne":[18031688,13192],
+"la lettre v est-elle une voyelle ou une consonne":[18044880,13192],
+"la lettre z est-elle une voyelle ou une consonne":[18058072,13845],
+"regarde bien la lettre":[18071917,8751],
+"trouve l'image où l'éléphant est sous la boîte":[18080668,11755],
+"trouve l'image où l'éléphant est sur la boîte":[18092423,11494],
+"trouve l'image où l'éléphant est à côté de la boîte":[18103917,14628],
+"trouve l'image où l'éléphant est à droite de la boîte":[18118545,15412],
+"trouve l'image où l'éléphant est à gauche de la boîte":[18133957,15282],
+"trouve l'image où la grenouille est sous la boîte":[18149239,13714],
+"trouve l'image où la grenouille est sur la boîte":[18162953,13322],
+"trouve l'image où la grenouille est à côté de la boîte":[18176275,15543],
+"trouve l'image où la grenouille est à droite de la boîte":[18191818,14890],
+"trouve l'image où la grenouille est à gauche de la boîte":[18206708,14890],
+"trouve l'image où la poule est sous la boîte":[18221598,10841],
+"trouve l'image où la poule est sur la boîte":[18232439,10579],
+"trouve l'image où la poule est à côté de la boîte":[18243018,12669],
+"trouve l'image où la poule est à droite de la boîte":[18255687,12539],
+"trouve l'image où la poule est à gauche de la boîte":[18268226,11755],
+"trouve l'image où la vache est sous la boîte":[18279981,12669],
+"trouve l'image où la vache est sur la boîte":[18292650,12016],
+"trouve l'image où la vache est à côté de la boîte":[18304666,13714],
+"trouve l'image où la vache est à droite de la boîte":[18318380,13453],
+"trouve l'image où la vache est à gauche de la boîte":[18331833,13322],
+"trouve l'image où le canard est sous la boîte":[18345155,11624],
+"trouve l'image où le canard est sur la boîte":[18356779,11624],
+"trouve l'image où le canard est à côté de la boîte":[18368403,13192],
+"trouve l'image où le canard est à droite de la boîte":[18381595,13845],
+"trouve l'image où le canard est à gauche de la boîte":[18395440,13322],
+"trouve l'image où le chat est sous la boîte":[18408762,10318],
+"trouve l'image où le chat est sur la boîte":[18419080,10188],
+"trouve l'image où le chat est à côté de la boîte":[18429268,13845],
+"trouve l'image où le chat est à droite de la boîte":[18443113,14237],
+"trouve l'image où le chat est à gauche de la boîte":[18457350,14628],
+"trouve l'image où le chien est sous la boîte":[18471978,12016],
+"trouve l'image où le chien est sur la boîte":[18483994,11233],
+"trouve l'image où le chien est à côté de la boîte":[18495227,13453],
+"trouve l'image où le chien est à droite de la boîte":[18508680,13975],
+"trouve l'image où le chien est à gauche de la boîte":[18522655,12147],
+"trouve l'image où le cochon est sous la boîte":[18534802,12016],
+"trouve l'image où le cochon est sur la boîte":[18546818,13061],
+"trouve l'image où le cochon est à côté de la boîte":[18559879,14237],
+"trouve l'image où le cochon est à droite de la boîte":[18574116,13975],
+"trouve l'image où le cochon est à gauche de la boîte":[18588091,12930],
+"trouve l'image où le lapin est sous la boîte":[18601021,11233],
+"trouve l'image où le lapin est sur la boîte":[18612254,11494],
+"trouve l'image où le lapin est à côté de la boîte":[18623748,11755],
+"trouve l'image où le lapin est à droite de la boîte":[18635503,13845],
+"trouve l'image où le lapin est à gauche de la boîte":[18649348,12277],
+"trouve l'image où le lion est sous la boîte":[18661625,12669],
+"trouve l'image où le lion est sur la boîte":[18674294,12539],
+"trouve l'image où le lion est à côté de la boîte":[18686833,13975],
+"trouve l'image où le lion est à droite de la boîte":[18700808,15151],
+"trouve l'image où le lion est à gauche de la boîte":[18715959,12016],
+"trouve l'image où le poisson est sous la boîte":[18727975,12016],
+"trouve l'image où le poisson est sur la boîte":[18739991,12277],
+"trouve l'image où le poisson est à côté de la boîte":[18752268,14759],
+"trouve l'image où le poisson est à droite de la boîte":[18767027,16849],
+"trouve l'image où le poisson est à gauche de la boîte":[18783876,15804],
+"trouve l'image où le singe est sous la boîte":[18799680,13714],
+"trouve l'image où le singe est sur la boîte":[18813394,12669],
+"trouve l'image où le singe est à côté de la boîte":[18826063,16065],
+"trouve l'image où le singe est à droite de la boîte":[18842128,15282],
+"trouve l'image où le singe est à gauche de la boîte":[18857410,12408],
+"a":[18869818,3004],
+"c":[18872822,3918],
+"e":[18876740,3657],
+"h":[18880397,4441],
+"i":[18884838,3526],
+"l":[18888364,3657],
+"n":[18892021,3396],
+"o":[18895417,3657],
+"r":[18899074,3918],
+"t":[18902992,2612],
+"touche les lettres dans l'ordre":[18905604,8490],
+"écris le mot avion":[18914094,7184],
+"écris le mot bateau":[18921278,7053],
+"écris le mot chat":[18928331,6400],
+"écris le mot fusee":[18934731,7706],
+"écris le mot lapin":[18942437,6792],
+"écris le mot lion":[18949229,6661],
+"écris le mot lune":[18955890,6792],
+"écris le mot maman":[18962682,7053],
+"écris le mot papa":[18969735,7053],
+"écris le mot pomme":[18976788,7314],
+"écris le mot poule":[18984102,7184],
+"écris le mot robot":[18991286,7053],
+"écris le mot soleil":[18998339,7837],
+"écris le mot train":[19006176,6661],
+"écris ton prénom":[19012837,7837]} };
+/* Le fichier entier se charge en arrière-plan ; en attendant, on ne demande que le morceau utile */
+let voxFull = null, voxLoading = null;
+function voxLoad() {
+  return voxLoading = voxLoading || fetch("voix.mp3").then(r => { if (!r.ok) throw 0; return r.arrayBuffer(); })
+    .then(a => (voxFull = a)).catch(() => { voxLoading = null; return null; });
+}
+setTimeout(voxLoad, 2500);
+async function voxSlice(o, l) {
+  if (!voxFull) {
+    try {
+      const r = await fetch("voix.mp3", { headers: { Range: `bytes=${o}-${o + l - 1}` } });
+      if (r.status === 206) { const a = await r.arrayBuffer(); if (a.byteLength === l) return a; }
+      else if (r.body) r.body.cancel().catch(() => {});
+    } catch (e) {}
+    await voxLoad();
+  }
+  return voxFull && voxFull.slice(o, o + l);
+}
+/* Toutes les phrases du texte, sinon rien. Le prénom de l'enfant n'est pas enregistré : on dit la phrase sans lui. */
+function voxFind(text) {
+  if (!VOX.index) return null;
+  const get = t => { const p = voxParts(t); return p.length && p.every(x => Object.hasOwn(VOX.index.s, x)) ? p.map(x => VOX.index.s[x]) : null; };
+  const n = PROFILE.name;
+  return get(text) || (n ? get(text.replace(new RegExp("\\s*(?<![A-Za-zÀ-ÿ])" + n.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "(?![A-Za-zÀ-ÿ])", "gi"), "")) : null);
+}
+async function voxPlay(parts, turn) {
+  try {
+    const c = ctx(); if (!c) return false;
+    const late = new Promise(r => setTimeout(r, 6000, "late"));
+    const bufs = await Promise.race([late, Promise.all(parts.map(async ([o, l]) => {
+      const a = await voxSlice(o, l); return a && c.decodeAudioData(a); }))]);
+    if (turn !== VOX.turn) return true;
+    if (bufs === "late" || bufs.some(b => !b)) return false;
+    for (const b of bufs) {
+      await new Promise(done => {
+        const x = c.createBufferSource(); x.buffer = b; x.playbackRate.value = VOX_SPEED[VOICE.rate] || 1;
+        x.connect(c.destination); x.onended = done; VOX.src = x; x.start();
+        window.__voxPlayed = (window.__voxPlayed || 0) + 1;
+      });
+      if (turn !== VOX.turn) return true;
+      await new Promise(r => setTimeout(r, 160));
+      if (turn !== VOX.turn) return true;
+    }
+    return true;
+  } catch (e) { return false; }
+}
+function voxStop() { VOX.turn++; try { if (VOX.src) VOX.src.stop(); } catch (e) {} VOX.src = null; }
+/* Silence : toutes les voix se taisent */
+function hush() { voxStop(); stopClip(); if ("speechSynthesis" in window) speechSynthesis.cancel(); }
+/* iPhone et iPad : la voix s'entend même si le bouton silencieux est mis */
+try { if (navigator.audioSession) navigator.audioSession.type = "playback"; } catch (e) {}
 
 function confetti(n = 60) {
   const cols = ["#ef5350","#ffca28","#66bb6a","#29b6f6","#ab47bc","#ff7043"];
@@ -849,15 +2934,23 @@ function cleanName(v) {
 }
 function renderVoiceList() {
   const box = $("voiceList"); box.innerHTML = "";
+  const vox = VOICE.vox !== false && !!VOX.index;
+  if (VOX.index) {
+    const b = document.createElement("button");
+    b.className = "vopt" + (vox ? " on" : ""); b.textContent = "💛 Tomidou (voix douce)";
+    b.addEventListener("click", () => { VOICE.vox = true; saveVoice(); renderVoiceList(); voiceDemo(); });
+    box.appendChild(b);
+  }
+  $("pitchSec").hidden = vox;
   frVoices.forEach(v => {
     const b = document.createElement("button");
-    b.className = "vopt" + (frVoice && v.name === frVoice.name ? " on" : "");
+    b.className = "vopt" + (!vox && frVoice && v.name === frVoice.name ? " on" : "");
     b.textContent = (voiceIsGood(v) ? "⭐ " : "") + v.name.replace(/\s*\(.*\)\s*$/, "").replace(/^(Microsoft|Google)\s+/, "") + (/CA/i.test(v.lang) ? " 🇨🇦" : /BE/i.test(v.lang) ? " 🇧🇪" : /CH/i.test(v.lang) ? " 🇨🇭" : "");
-    b.addEventListener("click", () => { VOICE.name = v.name; frVoice = v; saveVoice(); renderVoiceList(); voiceDemo(); });
+    b.addEventListener("click", () => { VOICE.name = v.name; VOICE.vox = false; frVoice = v; saveVoice(); renderVoiceList(); voiceDemo(); });
     box.appendChild(b);
   });
   const good = frVoices.some(voiceIsGood);
-  $("voiceHint").textContent = (frVoices.length > 1 ? "Touche une voix pour l'écouter. ⭐ = voix la plus naturelle. " : frVoices.length === 1 ? "Une seule voix française sur cet appareil. " : "Aucune voix française trouvée. ")
+  $("voiceHint").textContent = vox ? "Les phrases que tu as enregistrées dans « Ma voix » passent toujours en premier. La voix de Tomidou dit toutes les autres. (Voix de synthèse, voix d’origine : SIWIS, CC BY 4.0.)" : (frVoices.length > 1 ? "Touche une voix pour l'écouter. ⭐ = voix la plus naturelle. " : frVoices.length === 1 ? "Une seule voix française sur cet appareil. " : "Aucune voix française trouvée. ")
     + (good ? "" : "Pour une voix plus douce : iPad/iPhone › Réglages › Accessibilité › Contenu énoncé › Voix › Français › choisir une voix « Améliorée » ou « Premium » (Amélie, Thomas…). Windows : navigateur Edge, voix « Natural ». Android : voix Google français.");
   document.querySelectorAll("[data-pitch]").forEach(b => b.classList.toggle("on", b.dataset.pitch === VOICE.pitch));
   document.querySelectorAll("[data-rate]").forEach(b => b.classList.toggle("on", b.dataset.rate === VOICE.rate));
@@ -1010,7 +3103,7 @@ function renderStudio() {
       <li>Sur ton téléphone, ouvre <b>Dictaphone</b> (ou Notes vocales) et lis les phrases d'une voix douce, avec <b>2 secondes de silence</b> entre chacune.</li>
       <li>Envoie le fichier audio sur cet appareil (AirDrop, WhatsApp, mail, iCloud…).</li>
       <li>Touche <b>📥 Importer</b> : le jeu découpe tout seul les phrases.</li></ol>
-      <div>${done} phrases enregistrées sur ${total}. Les autres gardent la voix de l'appareil.</div></div>`;
+      <div>${done} phrases enregistrées sur ${total}. Les autres sont dites par la voix douce de Tomidou.</div></div>`;
     h += `<div class="vrow"><button class="vopt${VOICE.mine === false ? "" : " on"}" data-act="mine">${VOICE.mine === false ? "🔇 Ma voix : coupée" : "🎙️ Ma voix : activée"}</button></div>`;
     let lastT = "";
     S.series.forEach((se, i) => {
@@ -1110,7 +3203,7 @@ $("voiceOk").addEventListener("click", () => { $("voiceModal").hidden = true; })
 $("voiceTest").addEventListener("click", voiceDemo);
 $("voiceToggle").addEventListener("click", () => {
   VOICE.on = !VOICE.on; saveVoice(); renderVoiceList();
-  if (VOICE.on) voiceDemo(); else if ("speechSynthesis" in window) speechSynthesis.cancel();
+  if (VOICE.on) voiceDemo(); else hush();
 });
 document.querySelectorAll("[data-pitch]").forEach(b => b.addEventListener("click", () => { VOICE.pitch = b.dataset.pitch; saveVoice(); renderVoiceList(); voiceDemo(); }));
 document.querySelectorAll("[data-rate]").forEach(b => b.addEventListener("click", () => { VOICE.rate = b.dataset.rate; saveVoice(); renderVoiceList(); voiceDemo(); }));
@@ -1118,7 +3211,7 @@ $("nameOk").addEventListener("click", () => closeName(true));
 $("nameCancel").addEventListener("click", () => closeName(false));
 $("nameInput").addEventListener("keydown", e => { if (e.key === "Enter") closeName(true); });
 $("againBtn").addEventListener("click", () => start(mode));
-$("speakBtn").addEventListener("click", () => { if (!current) return; say(current.speech); if (current.onShow) setTimeout(current.onShow, 1500); });
+$("speakBtn").addEventListener("click", () => { if (!current) return; say(current.speech); if (current.onShow) later(current.onShow, 1500); });
 $("speakBtn2").addEventListener("click", () => say("Touche les bulles avec ton doigt, dans l'ordre : 1, 2, 3 !"));
 document.querySelectorAll(".menu-btn, .round-btn, .card").forEach(el => el.addEventListener("mouseenter", sound.hover));
 
@@ -1131,6 +3224,8 @@ function todayKey() { const d = new Date(); return d.getFullYear() + "-" + (d.ge
 function savePar() { try { localStorage.setItem(PK, JSON.stringify(PAR)); } catch (e) {} }
 if (PAR.day !== todayKey()) { PAR.day = todayKey(); PAR.used = 0; PAR.bonus = 0; savePar(); }
 if (!(PAR.limit >= 60)) PAR.limit = DEF_LIMIT;
+if (!(PAR.used >= 0)) PAR.used = 0;
+if (!(PAR.bonus >= 0)) PAR.bonus = 0;
 function leftSec() { return PAR.on ? Math.max(0, PAR.limit + PAR.bonus - PAR.used) : Infinity; }
 function timeLocked() { return PAR.on && leftSec() <= 0; }
 function minTxt(sec) { const m = Math.ceil(sec / 60); return m + " min"; }
@@ -1140,8 +3235,8 @@ function updateChip() {
   c.hidden = false; c.textContent = "⏱️ " + (timeLocked() ? "0 min" : minTxt(leftSec()));
 }
 function showLock() {
-  clearArena(); mode = null;
-  if ("speechSynthesis" in window) speechSynthesis.cancel();
+  keepReward(); clearArena(); mode = null;
+  hush();
   $("warnBanner").hidden = true;
   show("menu"); updateChip();
   $("lockScreen").hidden = false;
@@ -1150,7 +3245,7 @@ function showLock() {
 let lastTick = Date.now(), warned = false;
 function tick() {
   const now = Date.now(), dt = Math.min(2, (now - lastTick) / 1000); lastTick = now;
-  if (PAR.day !== todayKey()) { PAR.day = todayKey(); PAR.used = 0; PAR.bonus = 0; savePar(); warned = false; }
+  if (PAR.day !== todayKey()) { PAR.day = todayKey(); PAR.used = 0; PAR.bonus = 0; savePar(); warned = false; afterParent(); }
   if (!PAR.on) { $("warnBanner").hidden = true; return; }
   if (mode !== null && !document.hidden && $("lockScreen").hidden && $("parentModal").hidden) {
     PAR.used += dt;
@@ -1179,7 +3274,7 @@ function afterParent() {
   if (!timeLocked()) $("lockScreen").hidden = true;
 }
 function openParent() {
-  if (!PAR.on) { renderPanel(); $("parentModal").hidden = false; return; }
+  if (!PAR.on && !PAR.pin) { renderPanel(); $("parentModal").hidden = false; return; }
   pmEntry = "";
   if (PAR.pin) { pmStage = "pin"; pmNeed = 4; }
   else {
@@ -1257,6 +3352,9 @@ $("pmBox").addEventListener("click", e => {
 });
 document.addEventListener("keydown", e => {
   if ($("parentModal").hidden || pmStage === "panel") return;
+  // Entrée sur un bouton de la fenêtre : le bouton s'en charge ; sinon on évite de recliquer « Parents » derrière
+  if (e.key === "Enter" && $("pmBox").contains(document.activeElement)) return;
+  if (e.key === "Enter" || e.key === "Backspace") e.preventDefault();
   if (/^\d$/.test(e.key)) pmKey(e.key);
   else if (e.key === "Backspace") pmKey("back");
   else if (e.key === "Enter") pmKey("ok");
@@ -1265,7 +3363,13 @@ document.addEventListener("keydown", e => {
 $("parentBtn").addEventListener("click", openParent);
 $("lockParentBtn").addEventListener("click", openParent);
 
-function goMenu() { clearArena(); mode = null; if ("speechSynthesis" in window) speechSynthesis.cancel(); show("menu"); }
+/* L'enfant quitte juste après la dernière bonne réponse : il garde sa récompense */
+function keepReward() {
+  const t = $("stars").closest(".screen").classList.contains("active") ? $("stars").textContent
+    : $("stars3").closest(".screen").classList.contains("active") ? $("stars3").textContent : "";
+  if (mode && t.includes("⭐") && !t.includes("☆")) award();
+}
+function goMenu() { keepReward(); clearArena(); mode = null; hush(); show("menu"); }
 
 function start(m) {
   ctx();
@@ -1360,8 +3464,10 @@ function nextQuestion() {
   if (QB[mode])            q = QB[mode]();
   current = q;
   $("promptText").textContent = q.text;
-  if (q.visual) $("promptVisual").textContent = q.visual;
-  if (q.visualHTML) $("promptVisual").innerHTML = q.visualHTML;
+  // l'étoile ne passe pas à la ligne toute seule : on autorise la coupure entre deux étoiles
+  const cut = t => t.replace(/⭐(?=⭐)/g, "⭐\u200B");
+  if (q.visual) $("promptVisual").textContent = cut(q.visual);
+  if (q.visualHTML) $("promptVisual").innerHTML = cut(q.visualHTML);
   q.options.forEach(o => {
     const btn = document.createElement("button");
     btn.className = "card";
@@ -1371,8 +3477,8 @@ function nextQuestion() {
     btn.addEventListener("click", () => answer(btn, o.correct));
     box.appendChild(btn);
   });
-  setTimeout(() => say(q.speech), 250);
-  if (q.onShow) setTimeout(q.onShow, 1300);
+  later(() => say(q.speech), 250);
+  if (q.onShow) later(q.onShow, 1300);
 }
 
 function pickThree(pool, keyFn) {
@@ -1450,7 +3556,7 @@ function answer(btn, ok) {
     score++; renderStars();
     sound.win(); confetti(35);
     say(rand(["Bravo", "Super", "Bien joué", "Génial"]) + (Math.random() < 0.5 ? nm() : "") + " !");
-    setTimeout(() => {
+    later(() => {
       if (score >= ROUNDS) finish(); else nextQuestion();
     }, 1700);
   } else {
@@ -1519,7 +3625,24 @@ function buildSize() {
 /* ================== Mini-jeux de souris ================== */
 let timers = [], arenaSpeech = "";
 function later(fn, ms) { timers.push(setTimeout(fn, ms)); }
+/* Tablette tournée ou fenêtre redimensionnée : on redessine la manche en cours à la bonne taille */
+let relayout = null;
+function onTurn(fn) { const f = $("field"); relayout = { fn, w: f.clientWidth, h: f.clientHeight, stars: $("stars3").textContent }; }
+let turnTimer = 0;
+window.addEventListener("resize", () => {
+  clearTimeout(turnTimer);
+  turnTimer = setTimeout(() => {
+    const r = relayout, f = $("field");
+    if (!r || !mode || !f.clientWidth) return;
+    if (Math.abs(f.clientWidth - r.w) < 3 && Math.abs(f.clientHeight - r.h) < 40) return;
+    if (r.keep) { r.w = f.clientWidth; r.h = f.clientHeight; r.fn(); return; }
+    if ($("stars3").textContent !== r.stars) return; // manche gagnée : la suivante arrive, déjà à la bonne taille
+    timers.forEach(clearTimeout); timers = [];
+    r.fn();
+  }, 200);
+});
 function clearArena() {
+  relayout = null;
   timers.forEach(clearTimeout); timers = [];
   const f = $("field"); if (f) { f.innerHTML = ""; f.onpointermove = null; f.onpointerdown = null; }
 }
@@ -1584,6 +3707,17 @@ ARENA.draw = function () {
   f.appendChild(cv);
   const g = cv.getContext("2d");
   g.lineCap = "round"; g.lineJoin = "round"; g.lineWidth = 16;
+  // écran tourné : la feuille change de taille, le dessin reste
+  const full = document.createElement("canvas"); full.width = cv.width; full.height = cv.height;
+  onTurn(() => {
+    const w = f.clientWidth, h = f.clientHeight, lw = g.lineWidth;
+    const old = document.createElement("canvas"); old.width = Math.max(full.width, cv.width, w); old.height = Math.max(full.height, cv.height, h);
+    const o = old.getContext("2d"); o.drawImage(full, 0, 0); o.clearRect(0, 0, cv.width, cv.height); o.drawImage(cv, 0, 0);
+    full.width = old.width; full.height = old.height; full.getContext("2d").drawImage(old, 0, 0);
+    cv.width = w; cv.height = h; g.drawImage(full, 0, 0);
+    g.lineCap = "round"; g.lineJoin = "round"; g.lineWidth = lw;
+  });
+  relayout.keep = true;
   let col = "#e53935", down = false;
   const pos = e => { const r = cv.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
   cv.addEventListener("pointerdown", e => {
@@ -1608,7 +3742,7 @@ ARENA.draw = function () {
   const er = document.createElement("button"); er.className = "swatch"; er.textContent = "🧽";
   er.addEventListener("click", () => { col = "#ffffff"; g.lineWidth = 44; sound.hover(); });
   const clr = document.createElement("button"); clr.className = "swatch"; clr.textContent = "🗑️";
-  clr.addEventListener("click", () => { g.clearRect(0, 0, cv.width, cv.height); sound.pop(); });
+  clr.addEventListener("click", () => { g.clearRect(0, 0, cv.width, cv.height); full.width = full.width; sound.pop(); });
   pal.appendChild(er); pal.appendChild(clr);
   f.appendChild(pal);
 };
@@ -1665,6 +3799,7 @@ ARENA.memory = function () {
   let round = 0;
   $("stars3").textContent = "☆☆";
   const play = () => {
+    onTurn(() => play());
     f.innerHTML = "";
     setArena("Retrouve les paires !", "Retrouve les deux images pareilles ! Touche les cartes.");
     const np = PAIRS[round], picks = shuffle(ANIMALS).slice(0, np), deck = shuffle([...picks, ...picks]);
@@ -1862,6 +3997,7 @@ ARENA.path = function () {
   let round = 0;
   $("stars3").textContent = "☆☆☆";
   const play = (retry = 0) => {
+    onTurn(() => play());
     f.innerHTML = "";
     if (!retry) setArena("Suis le chemin jusqu'à la carotte !", "Suis le chemin jusqu'à la carotte ! Glisse ton doigt sur les étoiles dans l'ordre.");
     const W = f.clientWidth, H = f.clientHeight, portrait = H > W;
@@ -1933,6 +4069,7 @@ ARENA.puzzle = function () {
   let round = 0;
   $("stars3").textContent = "☆☆☆";
   const play = () => {
+    onTurn(() => play());
     f.innerHTML = "";
     setArena("Reconstruis le puzzle !", "Reconstruis le puzzle ! Glisse chaque morceau à sa place.");
     const g = GRIDS[round], scene = scenes[round], cnt = g * g, gap = 10;
@@ -2000,18 +4137,26 @@ ARENA.sort = function () {
     row.appendChild(b); return b;
   });
   f.appendChild(row);
-  const W = f.clientWidth, H = f.clientHeight;
   const picks = shuffle(cats.flatMap(cat => shuffle(cat.pool).slice(0, 2).map(x => ({ x, cat }))));
-  const total = picks.length, portrait = H > W, perRow = portrait ? 3 : total;
-  const size = Math.round(Math.min(110, W / (perRow + 1), H / (portrait ? 7 : 5)));
+  const total = picks.length;
+  const placeItem = (el, i, home) => {
+    const W = f.clientWidth, H = f.clientHeight, portrait = H > W, perRow = portrait ? 3 : total;
+    const size = Math.round(Math.min(110, W / (perRow + 1), H / (portrait ? 7 : 5)));
+    home.left = (i % perRow + 0.5) / perRow * W - size / 2;
+    home.top = H * 0.04 + Math.floor(i / perRow) * (size + H * 0.05) + Math.random() * H * 0.04;
+    el.style.width = el.style.height = size + "px"; el.style.fontSize = Math.round(size * 0.6) + "px";
+    el.style.left = home.left + "px"; el.style.top = home.top + "px";
+  };
+  const items = [];
+  onTurn(() => items.forEach(x => { if (x.el.isConnected) placeItem(x.el, x.i, x.home); }));
+  relayout.keep = true;
   let done = 0;
   $("stars3").textContent = "☆".repeat(total);
   picks.forEach((p, i) => {
     const it = document.createElement("div");
     it.className = "ball itm"; it.textContent = p.x.e;
-    const left0 = (i % perRow + 0.5) / perRow * W - size / 2, top0 = H * 0.04 + Math.floor(i / perRow) * (size + H * 0.05) + Math.random() * H * 0.04;
-    it.style.cssText += `width:${size}px;height:${size}px;font-size:${Math.round(size * 0.6)}px;left:${left0}px;top:${top0}px;`;
-    makeDraggable(it, { left: left0, top: top0 }, (cx, cy) => {
+    const home = {}; placeItem(it, i, home); items.push({ el: it, i, home });
+    makeDraggable(it, home, (cx, cy) => {
       const hit = boxes.find(b => { const q = b.getBoundingClientRect(); return cx > q.left && cx < q.right && cy > q.top && cy < q.bottom; });
       if (hit && hit.dataset.cat === p.cat.name) {
         it.remove();
@@ -2800,6 +4945,7 @@ ARENA.graphisme = function () {
   let round = 0;
   $("stars3").textContent = "☆☆☆";
   const play = () => {
+    onTurn(() => play());
     f.innerHTML = ""; GRAPH = null;
     const hard = lv() >= 2;
     const sets = hard ? [["vagues", "zigzag"], ["ponts", "creneaux"], ["boucles", "cercle"]] : [["ligne", "pente"], ["vagues", "ponts"], ["cercle", "zigzag"]];
@@ -2902,6 +5048,7 @@ ARENA.danse = function () {
     { e: "🕺", n: "danser", c: "#66bb6a", hz: 523 }, { e: "🌀", n: "tourner", c: "#ab47bc", hz: 587 }
   ];
   const play = () => {
+    onTurn(() => play());
     f.innerHTML = "";
     const len = (lv() >= 2 ? 3 : 2) + round;
     const seq = Array.from({ length: len }, () => Math.floor(Math.random() * 4));
@@ -2967,6 +5114,7 @@ ARENA.bonhomme = function () {
   };
   const FACE = ["cheveux", "yeux", "bouche"];
   const play = () => {
+    onTurn(() => play());
     f.innerHTML = "";
     const hard = lv() >= 2;
     let asked = hard ? shuffle(Object.keys(PARTS)) : shuffle(["tete", "corps", "bras", "jambes"]);
@@ -3142,6 +5290,7 @@ function orderGame(kind) {
     let round = 0;
     $("stars3").textContent = "☆☆☆";
     const play = () => {
+      onTurn(() => play());
       f.innerHTML = "";
       const hard = lv() >= 2;
       const n = kind === "ordre" ? (hard ? 7 : 5) : (hard ? 5 : 4);
@@ -3216,6 +5365,7 @@ ARENA.memonb = function () {
   let round = 0;
   $("stars3").textContent = "☆☆";
   const play = () => {
+    onTurn(() => play());
     f.innerHTML = "";
     setArena("Retrouve le chiffre et la bonne quantité !", "Retrouve chaque chiffre avec la bonne quantité d'images ! Appuie sur les cartes.");
     const hard = lv() >= 2;
@@ -3237,7 +5387,7 @@ ARENA.memonb = function () {
     let first = null, busy = false, matched = 0;
     MEMNB = { round, np, matched: 0 };
     const face = c => c.dataset.t === "num" ? `<span style="font-size:${Math.round(s * 0.6)}px;color:#1e88e5">${c.dataset.n}</span>`
-      : `<span style="display:flex;flex-wrap:wrap;justify-content:center;align-items:center;width:92%;font-size:${Math.round(s * (+c.dataset.n > 6 ? 0.2 : 0.26))}px;line-height:1.05">${e.repeat(+c.dataset.n)}</span>`;
+      : `<span style="display:flex;flex-wrap:wrap;justify-content:center;align-items:center;width:92%;font-size:${Math.round(s * (+c.dataset.n > 6 ? 0.2 : 0.26))}px;line-height:1.05">${`<span>${e}</span>`.repeat(+c.dataset.n)}</span>`;
     const hide = c => { c.textContent = "❓"; c.style.background = "#fff59d"; c.style.fontSize = Math.round(s * 0.55) + "px"; };
     deck.forEach(d => {
       const c = document.createElement("button");
@@ -3275,6 +5425,7 @@ ARENA.cubes = function () {
   let round = 0, lastN = 0;
   $("stars3").textContent = "☆☆☆";
   const play = () => {
+    onTurn(() => play());
     f.innerHTML = "";
     const hard = lv() >= 2;
     let N; do { N = hard ? 6 + Math.floor(Math.random() * 15) : 2 + Math.floor(Math.random() * 8); } while (N === lastN);
@@ -3397,6 +5548,7 @@ ARENA.trace = function () {
   $("stars3").textContent = "☆☆☆";
   const FONT = '"Arial Rounded MT Bold","Trebuchet MS",Arial,Helvetica,sans-serif';
   const play = () => {
+    onTurn(() => play());
     f.innerHTML = ""; TRACE = null;
     const hard = lv() >= 2;
     const D = (hard ? "0123456789" : "1234570").split(""), L = (hard ? "ABCDEFGHIJLMNOPRSTUVZ" : "LTIVOCUHEA").split("");
@@ -3503,6 +5655,7 @@ ARENA.dots = function () {
   const order = shuffle(["maison", "etoile", "coeur", "sapin", "oeuf"]).slice(0, 3);
   $("stars3").textContent = "☆☆☆";
   const play = () => {
+    onTurn(() => play());
     f.innerHTML = "";
     const key = order[round % 3];
     setArena("Relie les points dans l'ordre !", "Relie les points dans l'ordre, en commençant par 1 ! Glisse ton doigt dessus.");
@@ -3561,6 +5714,7 @@ ARENA.mirror = function () {
   let round = 0;
   $("stars3").textContent = "☆☆☆";
   const play = () => {
+    onTurn(() => play());
     f.innerHTML = "";
     setArena("Fais pareil de l'autre côté du miroir !", "Fais pareil de l'autre côté du miroir ! Colorie les cases de droite, comme celles de gauche. Touche dessus !");
     const W = f.clientWidth, H = f.clientHeight;
@@ -3618,6 +5772,7 @@ ARENA.story = function () {
   let round = 0; const used = new Set();
   $("stars3").textContent = "☆☆☆";
   const play = () => {
+    onTurn(() => play());
     f.innerHTML = "";
     const list = lv() >= 2 ? STORIES4 : STORIES3;
     let pool = list.filter(x => !used.has(x.say)); if (!pool.length) { used.clear(); pool = list; }
@@ -3669,6 +5824,7 @@ ARENA.robot = function () {
   $("stars3").textContent = "☆☆☆";
   const V = [[0, 1], [1, 0], [0, -1], [-1, 0]];
   const play = () => {
+    onTurn(() => play());
     f.innerHTML = "";
     setArena("Programme le robot jusqu'à la pile !", "Programme le robot pour qu'il aille jusqu'à la pile ! Choisis des flèches dans l'ordre, puis lance le programme. Touche dessus !");
     const N = lv() >= 2 ? 5 : 4;
@@ -3777,8 +5933,7 @@ ARENA.robot = function () {
   play();
 };
 
-function finish() {
-  if (!mode) return;
+function award() {
   const before = levelOf(mode);
   PROFILE.wins[mode] = (PROFILE.wins[mode] || 0) + 1;
   const after = levelOf(mode), up = after > before;
@@ -3786,6 +5941,11 @@ function finish() {
   const got = missing.length ? rand(missing) : null;
   if (got !== null) PROFILE.stickers.push(got);
   saveProfile(); renderMenuInfo();
+  return { got, up, after };
+}
+function finish() {
+  if (!mode) return;
+  const { got, up, after } = award();
   $("endTitle").textContent = "Bravo" + nm() + " !";
   let html = got !== null
     ? `<div class="rw-label">Nouvel autocollant !</div><div class="rw-sticker">${STICKERS[got].e}</div>`
@@ -3853,6 +6013,7 @@ ARENA.maze = function () {
   let round = 0;
   $("stars3").textContent = "☆☆☆";
   const play = () => {
+    onTurn(() => play());
     f.innerHTML = "";
     setArena("Emmène la souris jusqu'au fromage !", "Emmène la petite souris jusqu'au fromage ! Glisse ton doigt dans les couloirs, sans traverser les murs.");
     const W = f.clientWidth, H = f.clientHeight, portrait = H > W;
@@ -3947,6 +6108,7 @@ ARENA.word = function () {
   let round = 0, lastW = "";
   $("stars3").textContent = "☆☆☆";
   const play = () => {
+    onTurn(() => play());
     f.innerHTML = "";
     const nw = nameWord();
     let item;
@@ -4003,6 +6165,9 @@ document.addEventListener("pointerdown", () => {
   ctx();
   if ("speechSynthesis" in window) { try { speechSynthesis.speak(new SpeechSynthesisUtterance("")); } catch (e) {} }
 }, { once: true });
+/* Application : fonctionne aussi sans connexion, et on demande au navigateur de garder la partie */
+if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => {});
+if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});
 </script>
 </body>
 </html>
